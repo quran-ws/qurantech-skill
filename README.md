@@ -17,7 +17,7 @@ Use it when working with an AI coding agent and you want it to understand riwaya
 
 | | |
 |---|---|
-| **Skills** | 7: a router plus six Quran.ws block skills |
+| **Skills** | 10: a router, eight Quran.ws block skills, and MP3Quran audio |
 | **Format** | Agent Skill |
 | **Licence** | CC BY 4.0 (the content) · MIT (the tooling) |
 
@@ -26,7 +26,7 @@ Use it when working with an AI coding agent and you want it to understand riwaya
 /plugin install qurantech@qurantech-skill
 ```
 
-The router (`qurantech`) picks the right [Quran.ws building block](https://quran.ws) or third-party source. Block skills: `quran-svg`, `quran-svg-elements`, `quran-engine`, `quran-tajweed`, `qiraat-ayah-map`, `quran-assets`. `quran-text` and `quranic-terminology` ship their own skills in their repositories.
+The router (`qurantech`) picks the right [Quran.ws building block](https://quran.ws) for a task. Block skills: `quran-text`, `quran-svg`, `quran-svg-elements`, `quran-engine`, `quran-tajweed`, `qiraat-ayah-map`, `quran-assets`, `quran-png`. Outside the blocks the plugin names one source per area: `mp3quran` (recitation audio and timings), QuranEnc (translations of the meanings), QuranPedia (Arabic tafsir, i'rab, scholarly content, embeds) and QuranLab (recitation checking). `quranic-terminology` ships in [`quran-ws/docs`](https://github.com/quran-ws/docs).
 
 ## Where the documentation is
 
@@ -42,7 +42,7 @@ Everything about using it lives on the site. This repository is the source.
 
 | | |
 |---|---|
-| `plugins/qurantech/skills/` | the router skill and the six block skills; references load only when the task needs them |
+| `plugins/qurantech/skills/` | the router and the nine other skills; references load only when the task needs them |
 | `dist/` | the packaged `.skill` files and `SHA256SUMS` |
 | `evals/` | the benchmark prompts and their assertions |
 | `LICENSES/` | per-file licence texts |

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "qurantech",
-  "description": "Quran app development skills: a router for the Quran.ws building blocks and third-party sources, plus block skills for quran-svg, quran-svg-elements, quran-engine, quran-tajweed, qiraat-ayah-map and quran-assets.",
-  "version": "2.0.0",
+  "description": "Quran app development skills: a router plus one skill for each Quran.ws building block (quran-text, quran-svg, quran-svg-elements, quran-engine, quran-tajweed, qiraat-ayah-map, quran-assets, quran-png) and for MP3Quran audio, with QuranEnc, QuranPedia and QuranLab references and adab rules.",
+  "version": "3.0.0",
   "author": {
     "name": "Quran.ws"
   },
