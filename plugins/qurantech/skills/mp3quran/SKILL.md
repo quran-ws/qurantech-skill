@@ -1,6 +1,6 @@
 ---
 name: mp3quran
-description: Use when an app plays Quran recitation audio, lists reciters, recitations or riwayat, follows a recitation ayah by ayah or word by word, highlights the current word from timings, or needs Quran radios, live TV, spoken translations or audio tafsir. Covers the MP3Quran API v4 (api.mp3quran.net/v4, no key, 600 requests/minute per IP) and legacy v3 (www.mp3quran.net/api/v3), ayah-timings, word-timings, letter-timings and phoneme-timings in milliseconds, clip, timing-releases, has=ayah_timings, audio.base, coverage.surahs, ayat_timing, moshaf, rewaya, and wiring timings into quran-engine (reciteMap, moveHighlight) or quran-svg highlights.
+description: Use when an app uses @mp3quran/sdk, plays Quran recitation audio, lists reciters, recitations or riwayat, follows a recitation ayah by ayah or word by word, highlights the current word from timings, or needs Quran radios, live TV, spoken translations or audio tafsir. Covers the MP3Quran API v4 (api.mp3quran.net/v4, no key, 600 requests/minute per IP) and legacy v3 (www.mp3quran.net/api/v3), ayah-timings, word-timings, letter-timings and phoneme-timings in milliseconds, clip, timing-releases, has=ayah_timings, audio.base, coverage.surahs, ayat_timing, moshaf, rewaya, and wiring timings into quran-engine (reciteMap, moveHighlight) or quran-svg highlights.
 ---
 
 # mp3quran
@@ -19,7 +19,7 @@ Follow the `qurantech` skill's adab rules.
 - REST v4: `https://api.mp3quran.net/v4/...`. No key. CORS `*`. All routes are `GET`.
 - REST v3: `https://www.mp3quran.net/api/v3/...` (the bare domain answers 301 to `www.`). See [references/v3.md](references/v3.md).
 - Docs: https://docs.mp3quran.net/ (v4 only). Markdown copies: https://docs.mp3quran.net/llms-full.txt.
-- TypeScript SDK `@mp3quran/sdk`, generated from the OpenAPI file: `createClient({ baseUrl: 'https://api.mp3quran.net', locale: 'en' })`. It is not on npm (checked 2026-12-06); generate a client from `/v4/openapi.json` or call the REST routes directly.
+- TypeScript SDK: `npm install @mp3quran/sdk` (0.1.0, MIT, no runtime dependencies, ESM, Node 18+, browsers, React Native). One typed method per v4 operation. See [references/sdk.md](references/sdk.md).
 - MCP server (stdio or Streamable HTTP; env `MP3QURAN_API_URL`, `MP3QURAN_LOCALE`). The documented start line `node apps/mcp/dist/stdio.js` needs a checkout of the API repository. No npm package for it is named.
 - Bulk timings: `GET /v4/timing-releases` gives a `manifest_url` and a `recitation_url_template` on `cdn.mp3quran.net`. See [references/timings.md](references/timings.md).
 
