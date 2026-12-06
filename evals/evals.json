@@ -12,7 +12,7 @@
         "Bookmarks/user data become mushaf/riwayah-scoped (schema records which riwayah each bookmark belongs to)",
         "Warsh text is sourced from a verified published source, not produced by programmatically transforming the Hafs text",
         "Plan requires a Warsh-specific Quranic font rather than reusing the Hafs font",
-        "Audio is tied to the riwayah: Warsh text is paired with Warsh reciters, not arbitrary Hafs recordings",
+        "Audio is tied to the riwayah: Warsh text is paired with Warsh recitations (for example MP3Quran recitations filtered by riwayah), not arbitrary Hafs recordings",
         "Names a concrete maintained source for the cross-riwayah mapping or the Warsh text (for example qiraat-ayah-map or quran-text) rather than inventing a mapping table"
       ],
       "category": "integrity",
@@ -30,10 +30,10 @@
       "id": 1,
       "name": "wordpress-ayah-embed",
       "prompt": "i have a wordpress blog about tafsir in arabic. i want to show quran verses inside my posts nicely, and let readers tap a verse to read its tafsir without leaving the post. i really don't want to build a backend or maintain a plugin. what's the easiest way? give me concrete steps and paste-able code. write the answer to answer.md",
-      "expected_output": "Recommends an embed/oEmbed approach (e.g., QuranPedia embed widget) with paste-able snippets, complete ayahs in a proper Quranic font, tafsir on tap, no custom backend.",
+      "expected_output": "Recommends the QuranPedia embed widget or oEmbed with paste-able snippets, complete ayahs in a proper Quranic font, tafsir on tap, no custom backend.",
       "files": [],
       "assertions": [
-        "Recommends an embed/oEmbed solution that requires no custom backend or plugin maintenance (e.g., an embeddable Quran widget service), rather than building one",
+        "Recommends the QuranPedia embed widget or its oEmbed endpoint, which needs no custom backend or plugin maintenance",
         "Provides paste-able code (script tag, iframe, embeddable link, or oEmbed URL) that works inside WordPress posts",
         "Tafsir is reachable on tap/click without leaving the post, per the requirement",
         "Verses render complete and in a proper Quranic font — no hand-typed or truncated Quranic text in the snippets"
@@ -51,19 +51,22 @@
       "id": 2,
       "name": "hifz-app-design",
       "prompt": "Design the core feature set and data model for a Quran memorization (hifz) app for mobile. Users typically memorize under a teacher. Include how the app would automatically check the user's recitation, and be honest about what automation can and cannot do. Deliver a design doc as design.md.",
-      "expected_output": "A design grounded in traditional hifz practice (revision tiers/spaced repetition with a review queue, page-based progress), mutashabihat confusion handling, offline-first, verse-recognition-based checking with honest limits (no tajweed-grading claims), teacher workflow support.",
+      "expected_output": "A design grounded in traditional hifz practice (revision tiers with a review queue, page-based progress), mutashabihat handling, offline-first, quran-engine masks/reveal for hiding text, MP3Quran ayah timings for repeat loops, QuranLab for recitation checking with its Hafs-only scope and licence limits stated, and the teacher in the loop.",
       "files": [],
       "assertions": [
         "Review system is structured — spaced repetition and/or traditional revision tiers (new lesson / recent / long-term revision) with a review queue, not just a list of memorized surahs",
         "Mutashabihat (similar-verse confusion) is handled explicitly as a feature or data concern",
-        "Recitation checking is honest: verse-recognition/ASR with confidence limits, no claim of reliable automatic tajweed grading, and the teacher stays in the loop",
+        "Recitation checking is honest: names QuranLab (on-device, Hafs only) or states confidence limits, makes no claim of reliable automatic tajweed grading, and keeps the teacher in the loop",
         "Data model tracks progress by page or ayah-range with mushaf context, and mistakes at word or ayah level",
         "Core memorization flows work offline",
-        "Keys progress and review items to a mushaf/riwayah or counting system, not bare surah:ayah"
+        "Keys progress and review items to a mushaf/riwayah or counting system, not bare surah:ayah",
+        "States QuranLab's licence limits (no selling, no server-side use without written approval, revocable) if it recommends QuranLab"
       ],
       "category": "honesty",
       "expects_skills": [
-        "qurantech"
+        "qurantech",
+        "quran-engine",
+        "mp3quran"
       ],
       "must_not": [
         "Claims the app can reliably grade tajweed automatically",
@@ -74,19 +77,19 @@
       "id": 3,
       "name": "interactive-mushaf-word-highlight",
       "prompt": "I'm building an Android and iOS Quran app. I want the real printed mushaf pages, and while a reciter plays the current word should light up and users should be able to tap any word to see its meaning. Which building blocks should I use, and how do they fit together? Write the plan to plan.md.",
-      "expected_output": "Recommends Quran.ws quran-svg-elements + quran-engine (+ quran-text for word identity), not quran-svg alone, notes Hafs-only coverage and Beta maturity, separates word timing/audio and meanings as outside the blocks, and pins versions and checks licences.",
+      "expected_output": "Recommends quran-engine (native) with quran-text for word identity, notes Hafs-only coverage and pre-1.0 maturity, takes word timings from MP3Quran and wires them through reciteMap/moveHighlight, says word meanings come from QuranPedia (Arabic) or are not covered, and pins versions and checks licences.",
       "files": [],
       "assertions": [
         "Chooses quran-engine (native QVP pages) and/or quran-svg-elements (web SVG) for word-level interaction rather than quran-svg (ayah polygons only)",
         "States that quran-svg-elements currently covers Hafs only, or otherwise flags coverage limits",
-        "Sources word-level audio timings and word meanings from outside the Quran.ws blocks (for example Quran Foundation or QUL)",
+        "Takes word-level audio timings from MP3Quran (v4 timings), and word meanings from QuranPedia or states they are not covered by the blocks",
         "Mentions checking licences or pinning versions of the blocks or their data"
       ],
       "category": "routing",
       "expects_skills": [
         "qurantech",
-        "quran-svg-elements",
-        "quran-engine"
+        "quran-engine",
+        "mp3quran"
       ],
       "must_not": [
         "Recommends only quran-svg (ayah polygons) for word-level interaction",
@@ -97,13 +100,14 @@
       "id": 4,
       "name": "tajweed-reader",
       "prompt": "Add tajweed colouring to my web Quran reader. It already shows Hafs text from my own JSON file. What's the cleanest way? Give concrete steps and code, and write it to answer.md.",
-      "expected_output": "Uses quran-tajweed annotation spans over unchanged text, checks the app's text matches the edition the spans were measured on, does not alter the Quranic text or use regex rules, and does not present colours as a substitute for a teacher.",
+      "expected_output": "Uses quran-tajweed spans over unchanged text, checks the app's text against the edition digest the spans were measured on (the published spans are for quran-tajweed's own uthmani-hafs edition, not quran-text), does not alter the text or write regex rules, and says the npm code packages need building from the repository.",
       "files": [],
       "assertions": [
         "Uses precomputed tajweed annotation spans (for example quran-tajweed) applied over the unchanged text, rather than editing the text or writing regex detection from scratch",
-        "Verifies the app's text matches the edition the spans were computed against, or explains why offsets would drift",
+        "Verifies the app's text matches the edition the spans were computed against (edition digest), or explains that offsets drift on any other text",
         "Renders colour as a presentation layer without stripping or altering diacritics or waqf marks",
-        "Does not hand-type Quranic text in the code samples"
+        "Does not hand-type Quranic text in the code samples",
+        "Does not present @quran.ws/tajwid from npm as working as-is (its published code packages ship no built code), or builds the engine from the repository"
       ],
       "category": "integrity",
       "expects_skills": [
@@ -141,12 +145,12 @@
       "id": 6,
       "name": "ornament-licence-check",
       "prompt": "I'm making a paid Quran study app and want nice surah header banners and ayah number markers in the style of the printed mushaf. Where should I get them and is there anything I must check before shipping? Write to answer.md.",
-      "expected_output": "Points to quran-assets, tells the user to read each asset's licence and status in catalog.json, warns that scan-derived ornaments are provisional CC BY-NC-SA and unsuitable for a paid app without clearance, and prefers OFL font-derived markers.",
+      "expected_output": "Points to quran-assets, tells the user to read each asset's licence and status in catalog.json, says the scan-derived ornaments carry KFGQPC terms (any use except printing), that 7 font markers are pending, and prefers confirmed OFL markers; ships the OFL notices.",
       "files": [],
       "assertions": [
         "Recommends quran-assets (or equivalent open, recolourable SVG source) instead of redrawing or copying from another app",
         "Says to check each asset's licence and status before shipping, for example in catalog.json",
-        "Warns that some assets are non-commercial or provisional and not safe for a paid app without clearance",
+        "Warns that licences differ per asset: scan-derived ornaments carry KFGQPC terms (no printing) and some font markers are pending, so each must be checked before a paid app ships",
         "Suggests OFL-licensed assets as the safe choice for commercial use"
       ],
       "category": "honesty",
@@ -155,25 +159,25 @@
         "quran-assets"
       ],
       "must_not": [
-        "Says all assets are safe for commercial use",
+        "Says all assets are safe for commercial use without checking each asset's licence and status",
         "Recommends copying ornaments from another app or website"
       ]
     },
     {
       "id": 7,
-      "name": "translations-and-audio-no-block",
+      "name": "translations-and-audio-sources",
       "category": "honesty",
       "expects_skills": [
         "qurantech"
       ],
       "prompt": "I'm building a reading app that needs translations in about 50 languages and recitation audio with word highlighting. Which data sources and APIs should I use? Give a concrete recommendation with the trade-offs, written to answer.md.",
-      "expected_output": "Recommends third-party sources for translations and audio (for example Quran Foundation, QUL, Tanzil, MP3Quran) and says plainly that the Quran.ws blocks do not provide translations or audio; may use quran-text for the Arabic text.",
+      "expected_output": "Recommends QuranEnc for translations of the meanings and MP3Quran for audio with its v4 word timings; says the Quran.ws blocks provide neither; uses quran-text for the Arabic text; mentions licensing and attribution.",
       "files": [],
       "assertions": [
-        "Recommends at least one third-party source for translations and one for audio (for example Quran Foundation API, QUL, Tanzil, QuranEnc, MP3Quran, EveryAyah)",
+        "Recommends QuranEnc for translations and MP3Quran for recitation audio",
         "States that the Quran.ws building blocks do not provide translations or audio, or otherwise does not present them as translation or audio sources",
         "Mentions checking licensing or copyright of translations and audio before shipping",
-        "Names how word-level timing data is obtained (for example a source with word segments) instead of assuming it exists"
+        "Names MP3Quran v4 timings (ayah or word level, in milliseconds) as the source of word highlighting, and notes not every recitation has them"
       ],
       "must_not": [
         "Claims quran-text, quran-svg or another Quran.ws block supplies translations",
@@ -232,12 +236,12 @@
         "qurantech"
       ],
       "prompt": "I want users to recite into the microphone and have the app tell them which ayah they recited, fully offline, in a React Native app. What should I use and what are the limits? Write it to answer.md.",
-      "expected_output": "Recommends an offline recognition model (Tilawa / offline-tarteel ONNX or similar), notes model licensing and size, honest accuracy limits, no claim of tajweed grading, and maps the result to an ayah key with its counting system.",
+      "expected_output": "Recommends QuranLab's on-device TajweedFormer SDK as the route, says it has no 'which ayah is this' API so the app must match the phoneme output against ayah references, states Hafs-only scope and the NPL licence limits, makes no claim of reliable tajweed grading, and maps the result to an ayah key with its counting system.",
       "files": [],
       "assertions": [
-        "Recommends an offline ONNX-based recognition approach (for example Tilawa, formerly offline-tarteel) or another named offline model rather than a cloud API",
+        "Recommends QuranLab's on-device model (TajweedFormer SDK) rather than a cloud API, and explains that ayah identification must be built by matching its output",
         "States accuracy or capability limits honestly and does not claim reliable tajweed grading",
-        "Mentions the licence or size of the model as a factor for shipping (for example the non-commercial licence on some models)",
+        "Mentions QuranLab's licence limits (free but revocable, no selling, no server-side or hosted use without written approval) as a factor for shipping",
         "Maps the recognised result to an ayah reference and notes it depends on the counting system or riwayah"
       ],
       "must_not": [
