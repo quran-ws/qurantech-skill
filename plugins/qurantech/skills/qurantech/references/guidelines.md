@@ -7,8 +7,8 @@ sentence, an example and a check per rule. It also holds the terminology diction
 
 **Status (checked 2026-12-06):** every guideline page is `proposed`, and all 180 dictionary entries are
 `draft`. The README says: build against a page only once it is marked `adopted`. Present these rules as
-strong defaults, not as a standard. Links of the form `quran.ws/docs/guidelines/...` redirect to the
-repository; read `content/en/<page>.md` there.
+strong defaults, not as a standard. Each guideline is
+`content/en/<page>.md` in quran-ws/docs.
 
 ## Rules an app builder uses most
 

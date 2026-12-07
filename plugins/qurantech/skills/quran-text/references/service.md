@@ -75,6 +75,6 @@ curl 'https://text.quran.ws/version'
 
 Python 3.11+: `uvicorn app:app` in `service/`. Or `docker build -f service/Dockerfile .` from the repo root. Set `QURAN_DATA` to the data directory.
 
-## Documentation pages
+## Documentation
 
-quran.ws/blocks/quran-text, quran.ws/docs/reference/quran-text, quran.ws/docs/build/display-text, /docs/build/search, /docs/build/multiple-riwayat and /docs/reference/licensing all return HTTP 200. Their contents were not reviewed (unverified).
+The documentation is the repository: its `README.md` and `docs/`.

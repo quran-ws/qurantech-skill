@@ -20,7 +20,7 @@ Follow the `qurantech` skill's adab rules.
 
 ## Get it
 
-- **Hosted API**: `https://png.quran.ws/api/v1/…`. You do not need a key or a signup. CORS is `*` on `/api/*`. API page: https://png.quran.ws/api/. Docs: https://quran.ws/tools/quran-png, https://quran.ws/docs/reference/quran-png.
+- **Hosted API**: `https://png.quran.ws/api/v1/…`. You do not need a key or a signup. CORS is `*` on `/api/*`. API page: https://png.quran.ws/api/.
 - **Web picker**: `https://png.quran.ws/` (Arabic UI at `/ar/`). Pick a surah and a range, preview, download PNG, SVG or PDF, or copy the PNG link.
 - **Canva app**: `apps/quran-canva`. The app is built and waiting for review for Canva's marketplace (from `/canva/`). Unverified beyond that page.
 - **Self-host**: clone the repo, run `npm ci && npm run data && npm start`. See [references/self-hosting.md](references/self-hosting.md).

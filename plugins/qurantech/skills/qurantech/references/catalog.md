@@ -4,8 +4,7 @@ Every public project in `github.com/quran-ws`, with what is actually published. 
 Registries move faster than READMEs: before you write an install line, confirm with `npm view`, the
 release list or the registry page.
 
-Links of the form `quran.ws/blocks/...` and `quran.ws/docs/...` now redirect to the GitHub repository.
-Read the repository's own `README.md` and `docs/`.
+The documentation of each block is its repository: its `README.md` and `docs/`.
 
 ## Blocks
 

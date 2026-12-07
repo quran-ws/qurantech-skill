@@ -1,6 +1,6 @@
 # Getting quran-svg files, and the repo tools
 
-Checked 2026-12-06. Repo: https://github.com/quran-ws/quran-svg. The repo docs are `docs/GETTING-THE-FILES.md` and `docs/PROVENANCE.md`. The site docs are https://quran.ws/blocks/quran-svg and https://quran.ws/docs/reference/quran-svg. Guides: /docs/build/display-page, /docs/build/highlight-ayah, /docs/build/offline.
+Checked 2026-12-06. Repo: https://github.com/quran-ws/quran-svg. The repo docs are `docs/GETTING-THE-FILES.md` and `docs/PROVENANCE.md`.
 
 ## Release v1.1.1 assets
 
