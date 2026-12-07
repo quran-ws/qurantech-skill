@@ -1,6 +1,6 @@
 # Getting quran-svg-elements
 
-Checked 2026-12-06. Repo: https://github.com/quran-ws/quran-svg-elements (it was `AbdullahObaid/quran-svg-pipeline` before the transfer in Sept 2026). Site docs: https://quran.ws/blocks/quran-svg-elements, /docs/reference/quran-svg-elements. Guides: /docs/build/clickable-words, /docs/build/crop-ayah-image, /docs/build/highlight-ayah.
+Checked 2026-12-06. Repo: https://github.com/quran-ws/quran-svg-elements (it was `AbdullahObaid/quran-svg-pipeline` before the transfer in Sept 2026).
 
 ## Release v2.0.0 (2026-11-22, latest)
 

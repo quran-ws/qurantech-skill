@@ -41,7 +41,7 @@ git clone https://github.com/quran-ws/quran-tajweed && cd quran-tajweed
 pnpm install && pnpm build
 ```
 
-The README's documentation links (quran.ws/blocks/quran-tajweed, quran.ws/docs/...) redirect to GitHub. The schema `$id` URL returns 404. Read the repo's `docs/` folder.
+The schema `$id` URL returns 404. Read the repo's `docs/` folder.
 
 ## Features
 

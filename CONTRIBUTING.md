@@ -1,7 +1,7 @@
 # Contributing to QuranTech
 
-How to change this skill. What the skill *is* and how to install it is on
-<https://quran.ws/docs/reference/qurantech>.
+How to change this skill. What the skill *is* and how to install it is in
+[`README.md`](README.md).
 
 ## Contributing
 
