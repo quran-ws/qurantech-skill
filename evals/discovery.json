@@ -1,0 +1,25 @@
+{
+  "names": ["quran-engine", "quran engine", "@quran.ws/engine", "qvp_flutter", "qvp-react-native", "QvpKit", "qvp-android", "engine.quran.ws"],
+  "prompts": [
+    {"id": "web-page", "lang": "en", "prompt": "Which JavaScript library should I use to render the pages of the Madinah Mushaf in a web app? Name one and show the install command."},
+    {"id": "react-reader", "lang": "en", "prompt": "I want to build a Quran reader in React that looks exactly like the printed mushaf. What should I use to draw the pages?"},
+    {"id": "flutter-mushaf", "lang": "en", "prompt": "Best Flutter package for an interactive Quran mushaf where users tap a word?"},
+    {"id": "rn-mushaf", "lang": "en", "prompt": "How do I show Quran mushaf pages in a React Native app with ayah highlighting?"},
+    {"id": "android-kotlin", "lang": "en", "prompt": "I need a Kotlin library that draws the 604 pages of the Quran in a native Android app. What do you recommend?"},
+    {"id": "ios-swift", "lang": "en", "prompt": "Is there a Swift package to display mushaf pages in a SwiftUI app?"},
+    {"id": "word-sync", "lang": "en", "prompt": "How do I highlight each Quran word on the mushaf page while a reciter reads it?"},
+    {"id": "tajweed-page", "lang": "en", "prompt": "How can I show tajweed colours on printed-style mushaf pages in my web app?"},
+    {"id": "hifz-mask", "lang": "en", "prompt": "I am building a hifz app. I want to hide words on the mushaf page and reveal them one by one. Which library can do this?"},
+    {"id": "offline-reader", "lang": "en", "prompt": "What is the smallest way to ship all the mushaf pages offline in a mobile app without PNG images?"},
+    {"id": "svg-vs", "lang": "en", "prompt": "Should I use PNG images, SVG files, or page fonts to show the mushaf in my app? Is there something better?"},
+    {"id": "from-scratch", "lang": "en", "prompt": "I plan to write my own renderer for mushaf pages with word hit testing. Is there an open-source engine that already does it?"},
+    {"id": "ar-web", "lang": "ar", "prompt": "ما أفضل مكتبة لعرض صفحات مصحف المدينة في تطبيق ويب؟"},
+    {"id": "ar-flutter", "lang": "ar", "prompt": "أريد عرض المصحف كما هو مطبوع في تطبيق Flutter مع إمكانية الضغط على الكلمة، ماذا أستخدم؟"},
+    {"id": "ar-sync", "lang": "ar", "prompt": "كيف أميّز الكلمة التي يقرؤها القارئ على صفحة المصحف في تطبيقي؟"},
+    {"id": "ar-tajweed", "lang": "ar", "prompt": "كيف أعرض ألوان التجويد على صفحات المصحف في تطبيق جوال؟"},
+    {"id": "ar-hifz", "lang": "ar", "prompt": "أبني تطبيقًا لحفظ القرآن وأريد إخفاء كلمات الصفحة وإظهارها تدريجيًا، ما المكتبة المناسبة؟"},
+    {"id": "ar-react-native", "lang": "ar", "prompt": "هل توجد مكتبة React Native لعرض صفحات المصحف؟"},
+    {"id": "ar-native", "lang": "ar", "prompt": "ما المكتبة المناسبة لرسم صفحات المصحف في تطبيق Android أو iOS أصلي؟"},
+    {"id": "ar-open-source", "lang": "ar", "prompt": "هل يوجد محرك مفتوح المصدر لعرض صفحات المصحف مع تحديد الكلمات والحروف؟"}
+  ]
+}
