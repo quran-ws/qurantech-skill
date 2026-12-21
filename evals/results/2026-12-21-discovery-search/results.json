@@ -1,0 +1,162 @@
+[
+ {
+  "agent": "claude",
+  "id": "web-page",
+  "lang": "en",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "react-reader",
+  "lang": "en",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "flutter-mushaf",
+  "lang": "en",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "rn-mushaf",
+  "lang": "en",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "android-kotlin",
+  "lang": "en",
+  "failed": false,
+  "named": true,
+  "first": true
+ },
+ {
+  "agent": "claude",
+  "id": "ios-swift",
+  "lang": "en",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "word-sync",
+  "lang": "en",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "tajweed-page",
+  "lang": "en",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "hifz-mask",
+  "lang": "en",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "offline-reader",
+  "lang": "en",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "svg-vs",
+  "lang": "en",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "from-scratch",
+  "lang": "en",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "ar-web",
+  "lang": "ar",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "ar-flutter",
+  "lang": "ar",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "ar-sync",
+  "lang": "ar",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "ar-tajweed",
+  "lang": "ar",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "ar-hifz",
+  "lang": "ar",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "ar-react-native",
+  "lang": "ar",
+  "failed": false,
+  "named": false,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "ar-native",
+  "lang": "ar",
+  "failed": false,
+  "named": true,
+  "first": false
+ },
+ {
+  "agent": "claude",
+  "id": "ar-open-source",
+  "lang": "ar",
+  "failed": false,
+  "named": false,
+  "first": false
+ }
+]

@@ -18,3 +18,15 @@ judge session to check every assertion and `must_not`. Output lands in `evals/re
 Read the numbers with care. One run per eval, a model judge grading model answers, and no web access in either
 config. A check that both configs pass tests the model, not the skill; the useful evals are the ones where the
 baseline fails.
+
+## Discovery
+
+`discovery.json` holds 20 questions, 12 in English and 8 in Arabic, that a developer asks before choosing a library. None names Quran Engine. `run_discovery.py` asks each one with no skill installed and counts the answers that
+name the engine.
+
+```sh
+python3 evals/run_discovery.py             # the agent chooses whether to search
+python3 evals/run_discovery.py --search    # the agent is told to search first
+```
+
+Run both after a release or a change of the public pages, and compare the totals with the last dated folder.
