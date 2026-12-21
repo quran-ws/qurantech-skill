@@ -1,6 +1,6 @@
 # quran-engine features
 
-Checked 2026-12-06 against v0.11.0. Calls use the web names (`@quran.ws/engine`); other
+Checked 2026-12-21 against v0.12.0. Calls use the web names (`@quran.ws/engine`); other
 wrappers use the same names in their own casing ([platforms.md](platforms.md)). Examples
 assume `page`, `engine`, `frame` and `view` from the SKILL.md example.
 
@@ -163,33 +163,28 @@ page.styleLetters({ scope: 'page', text: ch, mark: markName, part: 'marks' }, '#
 
 ## Tajwid colouring
 
-There is no tajwid API. Colour tajwid with the letter layer and
-`Sel.wordChars(word, from, to)` (code-point offsets into the word's `qpc` form, both ends
-included) or with `styleLetters`.
-
-The demo takes spans from the `quran-ws/quran-tajweed` annotations (see the `quran-tajweed`
-skill). Each ayah's spans are code-point offsets over its words joined by one space, with
-an optional focus: `[start, end, rule, focusStart, focusEnd]`. To map a span to words, each
-word starts at the previous start plus `[...w.qpc].length + 1`. Map only ayahs that are
-complete on the page (`ayahWordCount(s, a).isComplete`).
+From 0.12.0 the engine colours a page as a printed tajwid mushaf does. Load one scheme and
+attach the letter layer:
 
 ```js
-// ids: the ayah's word indices on the page; spans: annotations for key 's:a'
-const forms = ids.map(i => page.wordForm(i, 'qpc'))
-let at = 0
-const starts = forms.map(f => { const s = at; at += [...f].length + 1; return s })
-for (const [start, end, rule, fs = start, fe = end] of spans) {     // end is exclusive
-  ids.forEach((w, k) => {
-    const from = Math.max(fs, starts[k]) - starts[k]
-    const to = Math.min(fe, starts[k] + [...forms[k]].length) - 1 - starts[k]
-    if (from <= to) page.style(Sel.wordChars(w, from, to), colours[rule], { ms: 260, layer: LAYER.THEME })
-  })
-}
+const tajweed = engine.loadTajweed(await bytes('https://cdn.quran.ws/tajweed/v0.3.0/dar-al-maarifa.qtd'))
+page.attachLetters(await bytes(base + '042.qvl'))            // no layer: the rules select nothing
+const h = page.styleTajweed(tajweed)                         // every class, under one handle
+page.removeStyle(h)
+page.styleTajweed(tajweed, { classIndex: 3, color: '#7fd1ff' })   // one class, in your colour
+const hit = page.hitTestLetterView(x, y)
+if (hit) page.tajweedClassAt(tajweed, hit.word, hit.at)      // class index, or null
 ```
 
-The demo colours the focus letters and pins the annotations at commit `b8e45f4…` (file
-`annotations/uthmani-hafs.json`). npm `@quran.ws/tajwid-annotations` 0.1.0 is older and has
-no focus field. The demo's colour classes follow QuranPedia's `tajweed.css`.
+- Schemes: `dar-al-maarifa`, `dar-al-maarifa-tahfeez`, `lafz-e-noor`, `tajweed-quran-16-line`,
+  `qurancom`. One file is 140 to 340 KiB. Source: npm `@quran.ws/tajweed-schemes`
+  (`draws/<scheme>.qtd`) or the CDN; `https://cdn.quran.ws/tajweed/latest.json` names the version.
+- `tajweed.header` has `name`, `shortName`, `classes` and `legend`; also `classCount` and
+  `classColor(i)`. Free it with `tajweed.free()`. One scheme serves every page.
+- In the ligature of the name Allah, a scheme that colours its lām colours the lower part and
+  marks only (quran-svg-elements#49).
+- To colour your own spans, use `Sel.wordChars(word, from, to)`: code-point offsets into the
+  word's `qpc` form, both ends included.
 
 `passage.styledDrawList(pages)` carries a page's tajwid colours into a passage cut from it.
 
@@ -282,12 +277,12 @@ CanvasRenderer.drawPassage(ctx, L, [p42, p43], { x: 0, y: 0, dpr, ink: 'page' })
 - Spec: `{width, scale, lineSpacing, padding = 2, align: 'right' | 'center' | 'justified',
   maxRows, keepAyahMark, omitAyahMarks, ellipsisWidth, maxStretch}`. Result: `{width,
   height, scale, lineSpacing, isTruncated, ellipsis, rows, words, ayahs, draws, placements}`
-  (`ornaments` is on `main` only).
+  (`ornaments` from 0.12.0).
 - Up to 4,096 words. Every ayah must be complete in the pages you pass.
 - `engine.loadBasmalah(pages, surah)` (not for surahs 1 and 9) and
   `engine.loadAyahMark(pages, surah, ayah)` (a lone medallion).
 - `passage.styledDrawList(pages)` keeps page colours, letter colours included.
-- `passage.dress(set, spec)` / `undress()` are unreleased (on `main` after v0.11.0).
+- `passage.dress(set, spec)` / `undress()` put another mushaf's ayah medallion on a passage (0.12.0).
 
 ## Dress: other mushafs' ornaments
 

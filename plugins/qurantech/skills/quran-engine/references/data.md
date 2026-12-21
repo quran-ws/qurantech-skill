@@ -1,14 +1,14 @@
 # quran-engine data: formats, CDN, bundles, versions
 
-Checked 2026-12-06. Current data release `data-v0.7.0` (2026-11-23), served at
-`https://cdn.quran.ws/qvp/v0.7.0/`. The byte-level spec is `docs/FORMAT.md` in the repo,
+Checked 2026-12-21. Current data release `data-v0.8.0` (2026-12-16), served at
+`https://cdn.quran.ws/qvp/v0.8.0/`. The byte-level spec is `docs/FORMAT.md` in the repo,
 enough to write a decoder.
 
 ## What the data covers
 
 One mushaf only: the KFGQPC Madani mushaf, version 4, 1441 AH, Hafs. 604 pages, 77,432
 words, 6,236 ayahs, 114 surahs. Page units are 345 × 550 on a 15-line grid. The pages are
-built from the `quran-svg-elements` `hafs-kfgqpc` bundle (v2.0.0 for data-v0.6.0 and later;
+built from the `quran-svg-elements` `hafs-kfgqpc` bundle (v2.0.0 for data-v0.6.0 and v0.7.0, v2.0.1 for v0.8.0;
 `release.source_version` in the manifest).
 
 `ornaments.qvo` adds the medallion, surah band and page border of eight more KFGQPC mushafs
@@ -70,8 +70,8 @@ Base: `https://cdn.quran.ws/qvp/<version>/`
 | `hafs-kfgqpc.tar.br` | whole-mushaf bundle |
 
 - `https://cdn.quran.ws/qvp/latest.json` returns
-  `{"version": "v0.7.0", "manifest": ".../qvp/v0.7.0/manifest.json", "updated": "2026-11-23T20:34:10Z"}`.
-- Versions v0.1.0 to v0.7.0 are all online. A version is never rewritten. The first data
+  `{"version": "v0.8.0", "manifest": ".../qvp/v0.8.0/manifest.json", "updated": "2026-12-16T21:05:26Z"}`.
+- Versions v0.1.0 to v0.8.0 are all online. A version is never rewritten. The first data
   release used the tag `v0.1.0`; later ones use `data-vX.Y.Z`.
 - Page headers: `access-control-allow-origin: *`,
   `cache-control: public, max-age=31536000, immutable`,
@@ -86,31 +86,31 @@ Base: `https://cdn.quran.ws/qvp/<version>/`
 
 ## Bundle and offline
 
-- `hafs-kfgqpc.tar.br` is 28,393,954 B of plain brotli with no `Content-Encoding`. It
-  decodes to a 99,993,600 B ustar archive.
+- `hafs-kfgqpc.tar.br` is 28,386,920 B of plain brotli with no `Content-Encoding`. It
+  decodes to a 100,003,840 B ustar archive.
 - Browsers cannot decode brotli in JS (`DecompressionStream` does gzip and deflate only).
   Web apps fetch pages one by one; the repo measured 20 pages in 36 ms.
 - iOS decodes it with `COMPRESSION_BROTLI` (0.31 s for the whole mushaf). An iOS demo that
   bundles every page is about 91 MB.
 - GitHub `data-v*` releases carry `quran-engine-pages-hafs-kfgqpc.tar.gz` and its `.sha256`.
 
-## Sizes at v0.7.0
+## Sizes at v0.8.0
 
 | item | count | bytes |
 |---|---|---|
-| `NNN.qvp` | 604 | 81,218,231 (about 134 KB each; page 001 is 37,486; page 552 is the largest at 170,465) |
+| `NNN.qvp` | 604 | 81,214,256 (about 134 KB each; page 001 is 37,486; page 552 is the largest at 170,465) |
 | `NNN.words.json` | 604 | 11,803,504 |
 | `NNN.qvl` | 604 | 8,262,505 (page 001 is 3,690; page 552 is 17,057) |
 | `ornaments.qvo` | 1 | 1,242,834 |
 | `atlas.qva` / `atlas.json` | 1 / 1 | 10,169 / 32,368 |
-| surah names, QVP (114 + `all`) | 115 | 682,033 |
-| surah names, SVG (114 + `all`) | 115 | 3,557,121 |
-| `surah-names.woff2` / `.css` / `map.json` | | 128,732 / 6,824 / 18,302 |
+| surah names, QVP (114 + `all`) | 115 | 683,241 |
+| surah names, SVG (114 + `all`) | 115 | 3,563,709 |
+| `surah-names.woff2` / `.css` / `map.json` | | 129,284 / 6,824 / 18,302 |
 | `VERSION.json` / `NOTICE.txt` | | 174,792 / 5,855 |
-| `hafs-kfgqpc.tar.br` | 1 | 28,393,954 |
+| `hafs-kfgqpc.tar.br` | 1 | 28,386,920 |
 
 Brotli-11 per file, summed: pages 37.2 MB, letter layers 3.9 MB. The wasm engine is
-642,914 B.
+668,615 B.
 
 ## Surah-name assets
 
@@ -118,7 +118,7 @@ Title-only calligraphic ink with no frame. The font maps the titles to U+E001…
 from CSS with no JS:
 
 ```html
-<link rel="stylesheet" href="https://cdn.quran.ws/qvp/v0.7.0/surah-names/surah-names.css">
+<link rel="stylesheet" href="https://cdn.quran.ws/qvp/v0.8.0/surah-names/surah-names.css">
 <span class="qvp-surah-name" data-surah="1" role="img" aria-label="…surah name…"></span>
 ```
 
@@ -127,7 +127,7 @@ Set `aria-label` to the surah's name so screen readers read it.
 ## Versions
 
 - Code tags `vX.Y.Z` cover every package; page data has `data-vX.Y.Z` on its own cadence.
-  v0.11.0 code reads data-v0.7.0.
+  v0.12.0 code reads data-v0.8.0.
 - Pre-1.0, a rename or removal bumps the minor version with no alias. Pin exact versions of
   both the package and the data.
 - `scripts/set-version.sh` stamps the shared version; `scripts/check-versions.sh` checks it.

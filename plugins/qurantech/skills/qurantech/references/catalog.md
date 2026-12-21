@@ -14,7 +14,7 @@ The documentation of each block is its repository: its `README.md` and `docs/`.
 | `qiraat-ayah-map` | Mappings between the 6 counting systems; splits and merges; evidence | Stable; npm `0.1.0` is JSON files only, no JS API | `qiraat-ayah-map` |
 | `quran-svg` | Printed pages as SVG, 5 riwayat, one polygon per ayah | Stable; release `v1.1.1`; CDN | `quran-svg` |
 | `quran-svg-elements` | Hafs pages split into words, marks and letters | Beta; release `v2.0.0`; CDN | `quran-svg-elements` |
-| `quran-engine` | Native renderer for the split Hafs pages: Web, iOS, macOS, Android, Flutter, React Native | Pre-1.0; `v0.11.0` on npm, Maven, pub.dev, crates.io, SwiftPM; data `data-v0.7.0` | `quran-engine` |
+| `quran-engine` | Native renderer for the split Hafs pages: Web, iOS, macOS, Android, Flutter, React Native | Pre-1.0; `v0.12.0` on npm, Maven, pub.dev, crates.io, SwiftPM; data `data-v0.8.0` | `quran-engine` |
 | `quran-tajweed` | Tajweed rule corpus and precomputed spans, Hafs only | Release `v0.4.3`; npm `0.1.0`: data packages work, code packages do not import | `quran-tajweed` |
 | `quran-assets` | 71 SVG surah headers, page frames, ayah markers | Beta; not on a registry; read from the repo | `quran-assets` |
 | `quran-png` | PNG, SVG or PDF of an ayah range from the printed Hafs page | Beta; service `png.quran.ws`; no package | `quran-png` |
@@ -37,19 +37,19 @@ Mirrors: `quran-text-php` (Packagist) and `quran-text-swift` (SwiftPM) are read-
 |---|---|---|
 | npm | `@quran.ws/text` | 0.1.0 |
 | npm | `@quran.ws/qiraat-ayah-map` | 0.1.0 (data only) |
-| npm | `@quran.ws/engine` | 0.11.0 |
-| npm | `@quran.ws/qvp-react-native` | 0.11.0 |
+| npm | `@quran.ws/engine` | 0.12.0 |
+| npm | `@quran.ws/qvp-react-native` | 0.12.0 |
 | npm | `@quran.ws/tajwid-rules`, `@quran.ws/tajwid-annotations` | 0.1.0 (data, work) |
 | npm | `@quran.ws/tajwid`, `@quran.ws/tajwid-react`, `@quran.ws/tajwid-cli` | 0.1.0 (no built code; do not use) |
 | PyPI | `quran-text` | 0.1.0 |
 | Packagist | `quran-ws/quran-text` | 0.1.0 |
 | pub.dev | `quran_text` | 0.1.0 |
-| pub.dev | `qvp_flutter` | 0.11.0 |
+| pub.dev | `qvp_flutter` | 0.12.0 |
 | Maven Central | `ws.quran:quran-text` | 0.1.0 |
-| Maven Central | `ws.quran:qvp-android` | 0.11.0 |
+| Maven Central | `ws.quran:qvp-android` | 0.12.0 |
 | SwiftPM | `quran-ws/quran-text-swift` | 0.1.0 |
-| SwiftPM | `QvpKit` (from the `quran-engine` repository) | 0.11.0 |
-| crates.io | `qvp-core`, `qvp-ffi`, `qvp-format`, `qvp-convert` | 0.11.0 |
+| SwiftPM | `QvpKit` (from the `quran-engine` repository) | 0.12.0 |
+| crates.io | `qvp-core`, `qvp-ffi`, `qvp-format`, `qvp-convert` | 0.12.0 |
 
 Not published: `@quran.ws/assets` (build it from `quran-assets`), the `quran-svg-elements` JS library
 (`docs/shipping/lib/mushaf.js`), any Python package for `quran-tajweed`.
