@@ -9,12 +9,12 @@ in [data.md](data.md).
 
 | platform | package | published | how verified |
 |---|---|---|---|
-| Web | `@quran.ws/engine` | 0.11.0 (versions 0.1.0 to 0.11.0, 13 releases since 2026-09-09) | `npm view` |
-| iOS / macOS | SwiftPM product `QvpKit` from the repo URL | 0.11.0 | root `Package.swift` binary target points at the v0.11.0 release XCFramework (checksum `58a0201d…`); no separate registry |
-| Android | `ws.quran:qvp-android` | 0.11.0 (0.2.1 to 0.11.0) | `repo1.maven.org/maven2/ws/quran/qvp-android/maven-metadata.xml` |
-| Flutter | `qvp_flutter` | 0.11.0 | pub.dev API; platforms android, ios, macos, linux, windows, web |
-| React Native | `@quran.ws/qvp-react-native` | 0.11.0 | `npm view`; tarball holds `android/`, `ios/` and a vendored QvpKit |
-| Rust | `qvp-core`, `qvp-ffi`, `qvp-format`, `qvp-convert` | 0.11.0 | crates.io API |
+| Web | `@quran.ws/engine` | 0.12.0 | `npm view` |
+| iOS / macOS | SwiftPM product `QvpKit` from the repo URL | 0.12.0 | root `Package.swift` binary target points at the v0.12.0 release XCFramework (checksum `8a2fbdcd…`); no separate registry |
+| Android | `ws.quran:qvp-android` | 0.12.0 | `repo1.maven.org/maven2/ws/quran/qvp-android/maven-metadata.xml` |
+| Flutter | `qvp_flutter` | 0.12.0 | pub.dev API; platforms android, ios, macos, linux, windows, web |
+| React Native | `@quran.ws/qvp-react-native` | 0.12.0 | `npm view`; tarball holds `android/`, `ios/` and a vendored QvpKit |
+| Rust | `qvp-core`, `qvp-ffi`, `qvp-format`, `qvp-convert` | 0.12.0 | crates.io API |
 
 Maven Central's search page (`search.maven.org`) returns no hits for the artifact. The direct
 `repo1` path works, and Gradle resolves it.
@@ -22,12 +22,12 @@ Maven Central's search page (`search.maven.org`) returns no hits for the artifac
 Other `@quran.ws/*` npm packages (`@quran.ws/text`, `@quran.ws/tajwid-annotations`) are not
 engine packages.
 
-Engine builds on the CDN, each with a `latest.json` that names v0.11.0:
+Engine builds on the CDN, each with a `latest.json` that names v0.12.0:
 
 ```
-https://cdn.quran.ws/engine/wasm/v0.11.0/qvp_ffi.wasm                       642,914 B
-https://cdn.quran.ws/engine/apple/v0.11.0/QvpEngine.xcframework.zip       39,318,210 B
-https://cdn.quran.ws/engine/android/v0.11.0/qvp-android-0.11.0.aar          2,841,086 B
+https://cdn.quran.ws/engine/wasm/v0.12.0/qvp_ffi.wasm                       668,615 B
+https://cdn.quran.ws/engine/apple/v0.12.0/QvpEngine.xcframework.zip       39,771,872 B
+https://cdn.quran.ws/engine/android/v0.12.0/qvp-android-0.12.0.aar          2,900,640 B
 ```
 
 ## Binding parity
@@ -114,8 +114,8 @@ Properties: `width`, `height`, `page`, `nLines`, `nAyahs`, `nWords`, `nPaths`,
 - `QvpOrnaments`: `count`, `list` (`{index, kind, lineage, style, riwayah, hasSlices, licence,
   parts}`), `find(kind, style)`, `ofKind(kind)`, `styles()`, `free()`.
 - `QvpPassage`: `ayahs` (`{surah, ayah, text}`), `lineSpacing`, `currentLayout`,
-  `layout(spec)`, `styledDrawList(pages)`, `free()`. `dress(set, spec)` and `undress()` are
-  on `main` only, not in 0.11.0.
+  `layout(spec)`, `styledDrawList(pages)`, `free()`. `dress(set, spec)` and `undress()`
+  from 0.12.0.
 
 ### `CanvasRenderer`
 
@@ -171,7 +171,7 @@ styles. Layout runs without a DOM; `draw` needs Path2D.
 ## iOS and macOS: QvpKit (Swift)
 
 ```swift
-.package(url: "https://github.com/quran-ws/quran-engine.git", from: "0.11.0")   // product "QvpKit"
+.package(url: "https://github.com/quran-ws/quran-engine.git", from: "0.12.0")   // product "QvpKit"
 ```
 
 iOS 15+, macOS 12+, swift-tools 5.9. SwiftPM downloads the 39 MB release XCFramework zip and
@@ -230,7 +230,7 @@ view.onWordTap = { word, _ in
 ## Android: `ws.quran:qvp-android` (Kotlin, JNI)
 
 ```kotlin
-implementation("ws.quran:qvp-android:0.11.0")
+implementation("ws.quran:qvp-android:0.12.0")
 ```
 
 Or use the release AAR and its `.sha256` as a file dependency. ABIs arm64-v8a, armeabi-v7a,
@@ -261,7 +261,7 @@ val view = QvpPageView(context).apply {
 
 ```yaml
 dependencies:
-  qvp_flutter: ^0.11.0
+  qvp_flutter: ^0.12.0
 ```
 
 A dart:ffi plugin with no method channels. Dart SDK >= 3.6, Flutter >= 3.22. Platforms:
@@ -321,8 +321,8 @@ textWithCitation})`, `onPageLoad`, `onRevealChanged`, `onSwipe({pages})`, `onZoo
 
 `<QvpPassageView>` props: `pageUris`, `surah`, `from`, `to`, `basmalah`, `ayahMark`, `scale`
 or `lineHeight`, `lineSpacing`, `padding`, `align`, `maxRows`, `ellipsisWidth`,
-`keepAyahMark`, `omitAyahMarks`, `maxStretch`, `ink`, `paperColor`, `onPassageLayout`. Its
-`dress` prop is on `main` only; npm 0.11.0 has `dress` on `QvpPageView` alone.
+`keepAyahMark`, `omitAyahMarks`, `maxStretch`, `ink`, `paperColor`, `onPassageLayout`. It
+takes a `dress` prop from 0.12.0.
 
 Imperative API: `const qvp = useQvp()` gives a `ref` and promise methods (`info`, `words`,
 `search`, `text`, `targetWords`, `hitTestView`, `hitTestExactView`, `hitTest`, `letters`,
@@ -344,7 +344,7 @@ const qvp = useQvp()
 ## Rust, C and the CLI
 
 - Rust: `qvp-format` (QVP1, QVA1, QVO1, QVL1 codecs), `qvp-core` (engine), `qvp-ffi` (C ABI
-  and wasm), `qvp-convert` (CLI). All 0.11.0 on crates.io.
+  and wasm), `qvp-convert` (CLI). All 0.12.0 on crates.io.
 - C: `crates/qvp-ffi/include/qvp.h`. `docs/API.md` has a C example.
 - Windows and Linux are reached through Flutter only.
 - `qvp-convert` commands: `svg2qvp`, `qvp2svg [ornaments.qvo kinds]`, `info`,
@@ -357,10 +357,10 @@ What works is in the right column.
 
 | docs say | source does |
 |---|---|
-| `docs/API.md`: lite `page.hitTestExact(x, y)` | lite has only `hitTest(x, y)`, box-based (main and npm 0.11.0) |
+| `docs/API.md`: lite `page.hitTestExact(x, y)` | lite has only `hitTest(x, y)`, box-based (main and npm 0.12.0) |
 | `docs/API.md`: `atlas.nisf(n)` | no such method in `qvp.js`; use `atlas.division('nisf', n)` |
 | README: whole mushaf is a 26 MB bundle | the v0.8.0 bundle is 28,386,920 B (letter layers and ornaments added) |
-| `docs/MEASURED.md`: wasm 527,468 B | 642,914 B in npm 0.11.0 and on the CDN (README "about 0.6 MB" is right) |
+| `docs/MEASURED.md`: wasm 527,468 B | 668,615 B in npm 0.12.0 and on the CDN (README "about 0.6 MB" is right) |
 | `docs/API.md` and `docs/LITE-PASSAGES.md` examples use data v0.5.0 and v0.4.0 | still served, but pin v0.8.0 |
 | RN README: `cropSvg(…, {keepMarkers: true})` | the `CropOptions` type has `keepAyahMarks` |
 | RN README: `wordForm(i, 'rasm_imlai')` | the RN `Form` type is camelCase: `'rasmImlai'` |

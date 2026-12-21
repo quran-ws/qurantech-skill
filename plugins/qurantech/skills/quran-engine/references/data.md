@@ -110,7 +110,7 @@ Base: `https://cdn.quran.ws/qvp/<version>/`
 | `hafs-kfgqpc.tar.br` | 1 | 28,386,920 |
 
 Brotli-11 per file, summed: pages 37.2 MB, letter layers 3.9 MB. The wasm engine is
-642,914 B.
+668,615 B.
 
 ## Surah-name assets
 
@@ -127,7 +127,7 @@ Set `aria-label` to the surah's name so screen readers read it.
 ## Versions
 
 - Code tags `vX.Y.Z` cover every package; page data has `data-vX.Y.Z` on its own cadence.
-  v0.11.0 code reads data-v0.8.0.
+  v0.12.0 code reads data-v0.8.0.
 - Pre-1.0, a rename or removal bumps the minor version with no alias. Pin exact versions of
   both the package and the data.
 - `scripts/set-version.sh` stamps the shared version; `scripts/check-versions.sh` checks it.
