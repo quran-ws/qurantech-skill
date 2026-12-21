@@ -153,7 +153,7 @@ A dependency-free QVP1 decoder with no wasm. Use it for a static page with box t
 
 ```js
 import { loadPage } from '@quran.ws/engine/lite'
-const page = await loadPage('https://cdn.quran.ws/qvp/v0.7.0/042.qvp')
+const page = await loadPage('https://cdn.quran.ws/qvp/v0.8.0/042.qvp')
 const r = canvas.getBoundingClientRect(), k = Math.max(2, devicePixelRatio || 1)
 canvas.width = Math.round(r.width * k); canvas.height = Math.round(r.height * k)
 page.draw(canvas.getContext('2d'), page.fit(canvas, 24 * k))
@@ -359,9 +359,9 @@ What works is in the right column.
 |---|---|
 | `docs/API.md`: lite `page.hitTestExact(x, y)` | lite has only `hitTest(x, y)`, box-based (main and npm 0.11.0) |
 | `docs/API.md`: `atlas.nisf(n)` | no such method in `qvp.js`; use `atlas.division('nisf', n)` |
-| README: whole mushaf is a 26 MB bundle | the v0.7.0 bundle is 28,393,954 B (letter layers and ornaments added) |
+| README: whole mushaf is a 26 MB bundle | the v0.8.0 bundle is 28,386,920 B (letter layers and ornaments added) |
 | `docs/MEASURED.md`: wasm 527,468 B | 642,914 B in npm 0.11.0 and on the CDN (README "about 0.6 MB" is right) |
-| `docs/API.md` and `docs/LITE-PASSAGES.md` examples use data v0.5.0 and v0.4.0 | still served, but pin v0.7.0 |
+| `docs/API.md` and `docs/LITE-PASSAGES.md` examples use data v0.5.0 and v0.4.0 | still served, but pin v0.8.0 |
 | RN README: `cropSvg(…, {keepMarkers: true})` | the `CropOptions` type has `keepAyahMarks` |
 | RN README: `wordForm(i, 'rasm_imlai')` | the RN `Form` type is camelCase: `'rasmImlai'` |
 | RN README: `Qvp.nameId('marks', …)` | correct for RN (plural tables); web uses singular `'mark'` |

@@ -14,7 +14,7 @@ The documentation of each block is its repository: its `README.md` and `docs/`.
 | `qiraat-ayah-map` | Mappings between the 6 counting systems; splits and merges; evidence | Stable; npm `0.1.0` is JSON files only, no JS API | `qiraat-ayah-map` |
 | `quran-svg` | Printed pages as SVG, 5 riwayat, one polygon per ayah | Stable; release `v1.1.1`; CDN | `quran-svg` |
 | `quran-svg-elements` | Hafs pages split into words, marks and letters | Beta; release `v2.0.0`; CDN | `quran-svg-elements` |
-| `quran-engine` | Native renderer for the split Hafs pages: Web, iOS, macOS, Android, Flutter, React Native | Pre-1.0; `v0.11.0` on npm, Maven, pub.dev, crates.io, SwiftPM; data `data-v0.7.0` | `quran-engine` |
+| `quran-engine` | Native renderer for the split Hafs pages: Web, iOS, macOS, Android, Flutter, React Native | Pre-1.0; `v0.11.0` on npm, Maven, pub.dev, crates.io, SwiftPM; data `data-v0.8.0` | `quran-engine` |
 | `quran-tajweed` | Tajweed rule corpus and precomputed spans, Hafs only | Release `v0.4.3`; npm `0.1.0`: data packages work, code packages do not import | `quran-tajweed` |
 | `quran-assets` | 71 SVG surah headers, page frames, ayah markers | Beta; not on a registry; read from the repo | `quran-assets` |
 | `quran-png` | PNG, SVG or PDF of an ayah range from the printed Hafs page | Beta; service `png.quran.ws`; no package | `quran-png` |

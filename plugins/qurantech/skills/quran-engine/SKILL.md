@@ -1,6 +1,6 @@
 ---
 name: quran-engine
-description: Use when building an interactive mushaf page with the Quran.ws engine (quran-ws/quran-engine, engine.quran.ws) - tappable words and letters, ayah highlight, audio-synced word follow, tajwid (tajweed) letter colouring, memorisation masks and reveal, reflow zoom, passages for cards, crop to SVG, other mushafs' ornaments (dress). Triggers on @quran.ws/engine, @quran.ws/engine/lite, QvpKit, ws.quran:qvp-android, qvp_flutter, @quran.ws/qvp-react-native, qvp-core, qvp-ffi, qvp-format, qvp-convert, qvp.h, QVP/QVA/QVO/QVL files, .qvp, .qvl, ornaments.qvo, atlas.qva, cdn.quran.ws/qvp, hafs-kfgqpc.tar.br, QvpPage, QvpPageView, CanvasRenderer, hitTestView, highlight, moveHighlight, reciteMap, styleLetters, wordChars, cropSvg, dress, layoutInkBand, data-v0.7.0.
+description: Use when building an interactive mushaf page with the Quran.ws engine (quran-ws/quran-engine, engine.quran.ws) - tappable words and letters, ayah highlight, audio-synced word follow, tajwid (tajweed) letter colouring, memorisation masks and reveal, reflow zoom, passages for cards, crop to SVG, other mushafs' ornaments (dress). Triggers on @quran.ws/engine, @quran.ws/engine/lite, QvpKit, ws.quran:qvp-android, qvp_flutter, @quran.ws/qvp-react-native, qvp-core, qvp-ffi, qvp-format, qvp-convert, qvp.h, QVP/QVA/QVO/QVL files, .qvp, .qvl, ornaments.qvo, atlas.qva, cdn.quran.ws/qvp, hafs-kfgqpc.tar.br, QvpPage, QvpPageView, CanvasRenderer, hitTestView, highlight, moveHighlight, reciteMap, styleLetters, wordChars, cropSvg, dress, layoutInkBand, data-v0.8.0.
 ---
 
 # quran-engine
@@ -9,8 +9,8 @@ Quran.ws rendering engine for interactive mushaf pages. One Rust core (`crates/q
 behind a C ABI (`qvp.h`, 191 symbols) computes layout, hit tests, styles and draw lists;
 thin wrappers for web, iOS/macOS, Android, Flutter and React Native draw the result with
 the platform's own graphics. Pages are lossless vectors, so the app can act on every word,
-letter and mark. Pre-1.0: code `v0.11.0` (2026-11-24), page data `data-v0.7.0`
-(2026-11-23), checked 2026-12-06 against `origin/main` `3ac5300`. Pre-1.0 renames bump the
+letter and mark. Pre-1.0: code `v0.11.0` (2026-11-24), page data `data-v0.8.0`
+(2026-12-16), checked 2026-12-06 against `origin/main` `3ac5300`. Pre-1.0 renames bump the
 minor version with no alias, so pin exact versions. Demo: https://engine.quran.ws/
 (`?lang=en` for English).
 
@@ -41,18 +41,18 @@ page in Warsh ornaments still shows the Hafs text.
 | npm (React Native >= 0.76) | `@quran.ws/qvp-react-native` 0.11.0 | iOS (CocoaPods) and Android |
 | crates.io | `qvp-core`, `qvp-ffi`, `qvp-format`, `qvp-convert` 0.11.0 | Rust engine, C ABI and wasm, codecs, CLI |
 | CDN engine builds | `cdn.quran.ws/engine/{wasm,apple,android}/v0.11.0/...` | `qvp_ffi.wasm`, `QvpEngine.xcframework.zip`, `qvp-android-0.11.0.aar` |
-| CDN page data | `https://cdn.quran.ws/qvp/v0.7.0/NNN.qvp` (3-digit page) | also `.words.json`, `.qvl`, `atlas.qva`, `ornaments.qvo` |
+| CDN page data | `https://cdn.quran.ws/qvp/v0.8.0/NNN.qvp` (3-digit page) | also `.words.json`, `.qvl`, `atlas.qva`, `ornaments.qvo` |
 | GitHub releases | tags `vX.Y.Z` (code), `data-vX.Y.Z` (pages) | page tarball `quran-engine-pages-hafs-kfgqpc.tar.gz` + `.sha256` |
 
 No package bundles page data, and no wrapper takes a base URL: fetch the bytes and pass
-them in. `https://cdn.quran.ws/qvp/latest.json` names the current data version (v0.7.0).
+them in. `https://cdn.quran.ws/qvp/latest.json` names the current data version (v0.8.0).
 Per-platform install, API and examples: [references/platforms.md](references/platforms.md).
 
 ```js
 import { QvpEngine, CanvasRenderer, wasmUrl } from '@quran.ws/engine'
-const bytes = async u => (await fetch(u)).arrayBuffer()
+const bytes = async u => new Uint8Array(await (await fetch(u)).arrayBuffer())   // loadPage needs a Uint8Array
 const engine = await QvpEngine.init(await bytes(wasmUrl))          // bytes, not a URL
-const base = 'https://cdn.quran.ws/qvp/v0.7.0/'
+const base = 'https://cdn.quran.ws/qvp/v0.8.0/'
 const page = engine.loadPage(await bytes(base + '042.qvp'))
 page.attachWords(await (await fetch(base + '042.words.json')).text())
 const dpr = Math.min(Math.max(2, devicePixelRatio || 1), 3)
@@ -113,7 +113,7 @@ function onSegment(i) { if (words) page.moveHighlight(h, T.word(words[i])); requ
 
 Four little-endian binary formats: QVP1 page (`NNN.qvp`), QVA1 atlas, QVO1 ornaments, QVL1
 letter layer (`NNN.qvl`, from data-v0.6.0). A words sidecar `NNN.words.json` adds text forms
-`rasm_uthmani`, `rasm_imlai`, `qpc`, `rasm`, `search`. Data versions v0.1.0 to v0.7.0 stay
+`rasm_uthmani`, `rasm_imlai`, `qpc`, `rasm`, `search`. Data versions v0.1.0 to v0.8.0 stay
 online and are never rewritten. The whole mushaf is one 28.4 MB brotli bundle or 604 page
 files of about 134 KB each. CDN layout, manifest, sizes and surah-name font:
 [references/data.md](references/data.md).
@@ -133,6 +133,8 @@ check the text against an authorised printed mushaf. Send corrections to correct
 
 ## Gotchas
 
+- Web loaders (`loadPage`, `loadAtlas`, `loadOrnaments`, `attachLetters`) take a `Uint8Array`. An
+  `ArrayBuffer` has no `length`, so it fails with `qvp_page_load failed`.
 - Open issue #184: target strings with Arabic-Indic digits may resolve on Android but not
   on iOS or web. Use ASCII digits.
 - Unreleased on `main`, not in 0.11.0: `passage.dress` / `undress`, `layout.ornaments`,
