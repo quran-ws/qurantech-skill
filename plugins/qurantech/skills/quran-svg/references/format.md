@@ -158,4 +158,4 @@ This is a flat array with one entry for each ayah, N entries in total (6236, 621
 
 ## Ayah counting
 
-Each mushaf uses its own counting. al-Duri `markers.json` has 6218 entries, but `quran-text` has 6217. `docs/PROVENANCE.md` lists the difference as open (issue #21 was closed as a provenance question). For counts across qiraat, see `qiraat-ayah-map`.
+Each mushaf uses its own counting. al-Duri `markers.json` has 6218 entries: the count of the 1443H print, which `quran-text` publishes as `duri-kfgqpc-1443`. Its riwayah file `duri` follows the 1436H print and has 6217. They differ only at 67:9. For counts across qiraat, see `qiraat-ayah-map`.

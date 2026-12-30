@@ -125,5 +125,5 @@ Provenance: the five sources are KFGQPC "Digital Mushaf master files" (Adobe Ill
 - If an ayah continues onto the next page, it gets a polygon on both pages.
 - `id="verse-13"` contains the string `d="`. A regex that reads a polygon's `d` must require whitespace before it.
 - The README documents `https://cdn.quran.ws/svg/pages/latest.json` and `…/v1.1.1/manifest.json`, but both return 404. Hard-code `v1.1.1`.
-- al-Duri `markers.json` has 6218 entries, but `quran-text` has 6217. `PROVENANCE.md` lists this as open.
+- al-Duri `markers.json` has 6218 entries: the count of the 1443H print, which `quran-text` publishes as `duri-kfgqpc-1443`. Its riwayah file `duri` follows the 1436H print and has 6217. They differ only at 67:9.
 - Tags `v1.0.0` and `v1.1.0` exist, but v1.1.1 is the only release object, and the v1.1.0 assets were withdrawn. v1.1.0 used the class names `ayah_marker` and `ayah_marker_mark`.

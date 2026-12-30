@@ -1,6 +1,6 @@
 # text.quran.ws download service
 
-https://text.quran.ws is live (checked 2026-12-06). It serves `main`: `/version` `file_sha256` for hafs matches main's `data/manifest.json`, so it is ahead of the 0.1.0 packages. FastAPI behind Cloudflare. Source: `service/app.py`, `service/download.py`, `service/README.md`. `deploy.yml` redeploys it on every push to main.
+https://text.quran.ws is live (checked 2026-12-31). It serves `main`: `/version` `file_sha256` for hafs matches main's `data/manifest.json`, so it is ahead of the registry packages. FastAPI behind Cloudflare. Source: `service/app.py`, `service/download.py`, `service/README.md`. `deploy.yml` redeploys it on every push to main.
 
 ## Endpoints
 
@@ -9,20 +9,22 @@ https://text.quran.ws is live (checked 2026-12-06). It serves `main`: `/version`
 | `/` | the web page |
 | `/download?...` | a custom export (parameters below) |
 | `/editions` | per-riwayah counts, `has{}`, `absent{}`, mark counts, `surah_ayah_counts` |
+| `/mushafs` | every printed mushaf by id: files, fonts, counts and `layer_status` |
 | `/compare?ayah=2:255` | one Kufi ayah across all seven; each word has `differs`, `kind` (`letters`, `notation`, `vowels`) and `status` |
 | `/map?from=warsh&to=hafs,duri&ayah=2:253&by=ayah\|word&format=...` | ayah or word mapping; omit `to` for all six others |
-| `/files` | 50 entries with `bytes`, `sha256`, `url` |
+| `/files` | every file, with `bytes`, `sha256`, `url` |
 | `/files/{path}` | a raw data file, e.g. `https://text.quran.ws/files/mushaf/hafs.json` |
 | `/version` | format `quran-version`; `Cache-Control: max-age=3600`; CORS `*` |
 | `/docs` | OpenAPI |
 
 ## `/download` parameters
 
-This list comes from the live service's own error message. `service/README.md` omits `sajdah_line`, `sah`, `raised_dot` and `signs`.
+This list comes from the live service's own error message.
 
 | param | values | default | notes |
 |---|---|---|---|
 | `edition` | `hafs shubah warsh qalun duri susi bazzi` | `hafs` | |
+| `mushaf` | an id from `/mushafs`, such as `duri-kfgqpc-1443` | | that print's ayat, pages, lines and signs; replaces `edition` |
 | `text` | comma list of `rasm_uthmani`, `rasm_imlai` (Hafs only), `plain` | `rasm_uthmani` | |
 | `markers` | `none`, `sign` (U+06DD + Arabic-Indic number), `brackets` (ornate parentheses), `latin` (`(255)`) | `none` | |
 | `waqf`, `sajdah`, `sajdah_line`, `division`, `sah`, `raised_dot` | `1` / `0` | `1` | |

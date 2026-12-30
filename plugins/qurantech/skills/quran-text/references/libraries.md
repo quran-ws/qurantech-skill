@@ -1,14 +1,14 @@
 # quran-text libraries
 
-Six libraries in `lib/`, one model (`lib/README.md`). Python uses snake_case; the others use camelCase. Read at `origin/main` `93be069`, checked 2026-12-06.
+Six libraries in `lib/`, one model (`lib/README.md`). Python uses snake_case; the others use camelCase. Checked 2026-12-31 on `main`.
 
 ## Registry state
 
-Every registry has only `0.1.0`, published 2026-09-12. That is before the hizb, rub al-hizb and thumn layers, the `sah` mark, font-glyphs, the kashida/no-NFC change and the Duri fold fix. The README and lib READMEs document main, so main-only calls such as `hizb(60)` fail on installed packages.
+npm has `0.1.1`, with the hizb, rub al-hizb and thumn API and layers and the `sah` mark. It does not have the printed mushafs or the corrected juz starts. The other five registries have only `0.1.0`, published 2026-09-12, before the hizb, rub al-hizb and thumn layers, the `sah` mark, font-glyphs, the kashida/no-NFC change and the Duri fold fix. The README and lib READMEs document main, so main-only calls such as `hizb(60)` fail on 0.1.0 packages.
 
 | lang | install | registry contents |
 |---|---|---|
-| JS/TS | `npm i @quran.ws/text` (ESM, Node 18+, ships `.d.ts`) | 0.1.0. Bundled `hafs.json` has no `hizb_starts` or `rubu_al_hizb_starts`; no `hizb()`. `VERSION_URL` is `https://quran.ws/version`, which serves HTML, so `checkForUpdate()` always returns null (#35, fixed on main). |
+| JS/TS | `npm i @quran.ws/text` (ESM, Node 18+, ships `.d.ts`) | 0.1.1. Has `hizb()` and `rubuAlHizb()`, and `checkForUpdate()` answers from text.quran.ws. In 0.1.0 neither works. |
 | Python 3.9+ | `pip install quran-text`, `import quran_text` | 0.1.0 wheel and sdist. Has `search_key` and the new fold, no `hizb`. |
 | PHP 8.1+ | `composer require quran-ws/quran-text` (namespace `QuranText\`, ext-json, ext-mbstring) | Packagist v0.1.0 from mirror `quran-ws/quran-text-php`, last pushed 2026-09-12. No Hizb, RubuAlHizb or Thumn. |
 | Swift | `.package(url: "https://github.com/quran-ws/quran-text-swift.git", from: "0.1.0")` (iOS 13, macOS 10.15, watchOS 6, tvOS 13) | Mirror tag v0.1.0, last commit 2026-09-12, no hizb. |
@@ -76,7 +76,7 @@ IndexedWord  number, surah, index, key, rasm_uthmani, plain, rasm, pointed, stat
 - `marks`: `true` means all kinds. Otherwise a set or list of kinds from `waqf, division, sajdah, sajdah_line, sah, raised_dot`.
 - `Span.render` defaults to no marks. `Word.render` defaults to all marks.
 - `ayahMarks` appends a space, U+06DD and the ayah number in Arabic-Indic digits after each ayah that ends inside the span.
-- `lines` inserts `\n` at the reconstructed line breaks.
+- `lines` inserts `\n` at the line breaks.
 
 ### Errors
 
@@ -130,7 +130,7 @@ await m.checkForUpdate();        // {edition, upToDate, localSource, latestSourc
 
 JS-only:
 - `Mushaf.VERSION_URL` (`https://text.quran.ws/version` on main).
-- `checkForUpdate(url = Mushaf.VERSION_URL, timeoutMs = 5000)`: never rejects; returns null on failure. It compares only the source package hash (#60).
+- `checkForUpdate(url = Mushaf.VERSION_URL, timeoutMs = 5000)`: never rejects; returns null when it could not tell. It compares the build date of the copy (`generated`) with `dataset`; on the same date, the source package decides. Adds `localDataset`.
 - `fontFace(url = this.font.url)`: throws if the mushaf has no font URL; pass the URL of `data/fonts/<file>` for non-bundled riwayat.
 - `search(text, { loose = true })`.
 
