@@ -36,13 +36,13 @@ Hafs is the default. Do not offer the other six riwayat unless the user asks for
 
 Every package bundles only `hafs.json` and `UthmanicHafs-v-3.0.ttf`. Load the other riwayat from `data/mushaf/<key>.json` (or the service) and take the font from `data/fonts/`.
 
-**The packages lag main.** The registries have 0.1.0 (npm 0.1.1, a README and metadata change), which predates the hizb, rub al-hizb and thumn layers, the `sah` mark, font-glyphs and the Duri search-fold fix. The README and lib READMEs document main, so `m.hizb(60)` fails on an installed package. To get these features now, vendor `lib/<lang>/` plus `data/` from `main`. The PHP and Swift mirrors are also at 0.1.0. Install commands and API per language: [references/libraries.md](references/libraries.md).
+**The packages lag main.** npm 0.1.1 has the hizb, rub al-hizb and thumn API and layers, the `sah` mark and a working `checkForUpdate()`, but not the printed mushafs or the corrected juz starts. The other five registries have 0.1.0, which predates the hizb, rub al-hizb and thumn layers, the `sah` mark, font-glyphs and the Duri search-fold fix. The README and lib READMEs document main, so `m.hizb(60)` fails on an installed 0.1.0 package. To get these features now, vendor `lib/<lang>/` plus `data/` from `main`. The PHP and Swift mirrors are also at 0.1.0. Install commands and API per language: [references/libraries.md](references/libraries.md).
 
 ## Features
 
 All examples are Python on main. The other languages use the same model in camelCase. See [references/libraries.md](references/libraries.md).
 
-**Seven riwayat.** Keys `hafs shubah warsh qalun duri susi bazzi`. Each has 604 pages and 8,820 lines. Ayah counts: hafs and shubah 6,236; warsh and qalun 6,214; duri 6,217; susi 6,218; bazzi 6,220. Not covered: Qunbul, Hisham, Ibn Dhakwan, Hamzah, al-Kisai and the three that complete the ten (draft PR #57 would add nine more as a weaker tier). Counts and systems per riwayah: [references/data-format.md](references/data-format.md).
+**Seven riwayat.** Keys `hafs shubah warsh qalun duri susi bazzi`. Each has 604 pages and 8,820 lines. Ayah counts: hafs and shubah 6,236; warsh and qalun 6,214; duri 6,217; susi 6,218; bazzi 6,220. Not covered: Qunbul, Hisham, Ibn Dhakwan, Hamzah, al-Kisai and the three that complete the ten (draft PR #57 would add the other thirteen as a weaker tier). Counts and systems per riwayah: [references/data-format.md](references/data-format.md).
 
 ```python
 from quran_text import Mushaf
@@ -50,7 +50,7 @@ m = Mushaf.hafs()
 w = Mushaf.load("data/mushaf/warsh.json")   # finds its font in ../fonts/
 ```
 
-**Printed mushafs by id.** The files above are by riwayah: one text each. Nine printed mushafs also have a ready file, `data/mushafs/<id>.json`, with the pages, lines, ayah ends, divisions and waqf signs of that print over the text of its riwayah. Use the id when the app shows one print.
+**Printed mushafs by id.** The files above are by riwayah: one text each. Nine printed mushafs also have a ready file, `data/mushafs/<id>.json`, with the pages, lines and waqf signs of that print over the text of its riwayah. Ayah ends and divisions are read from the print or taken from the package, as `layer_status` says. Use the id when the app shows one print.
 
 | id | ayat | pages |
 |---|---|---|
@@ -77,7 +77,7 @@ m.juz(30).first_ayah.key, m.hizb(60).first_ayah.key  # '78:1', '87:1'
 w.rubu_al_hizb(1)    # KeyError: 'Warsh has no rubu_al_hizb layer: ...'
 ```
 
-**Render with marks.** `words` carries no marks. `render()` re-attaches them. Kinds: `waqf`, `division` (U+06DE, written before the word), `sajdah`, `sajdah_line`, `sah` (Warsh only), `raised_dot` (reserved). `Span.render` defaults to no marks. `Word.render` defaults to all marks. `ayah_marks=True` adds the ayah-end sign and number. `lines=True` inserts `\n` at the reconstructed line breaks.
+**Render with marks.** `words` carries no marks. `render()` re-attaches them. Kinds: `waqf`, `division` (U+06DE, written before the word), `sajdah`, `sajdah_line`, `sah` (Warsh only), `raised_dot` (reserved). `Span.render` defaults to no marks. `Word.render` defaults to all marks. `ayah_marks=True` adds the ayah-end sign and number. `lines=True` inserts `\n` at the line breaks.
 
 ```python
 a.render(marks=True, ayah_marks=True)      # text, then ' ۝٢٥٥'
@@ -124,7 +124,7 @@ There is no consumer CLI. `pipeline/build.py` (Python 3.11+) rebuilds `data/` fo
 
 ## Data formats
 
-Read `data/catalog.json` first. The normative files are `data/mushaf/<key>.json` (format `quran-mushaf 1.0`), the files by mushaf id (`data/texts/`, `data/layers/`, `data/mushafs/`, format 1.1) and `data/word-index.json` / `.csv`. Views: `<key>.nested.json.gz`, `<key>.csv.gz`, `quran.sqlite.gz`. The views have no hizb, rub or thumn column. Other files: `differences`, `ayah-map`, `counting`, `font-glyphs`, `fonts/*.ttf`, `manifest.json` (SHA-256 of everything), `reports/`. Schemas in `schema/*-1.0.json`; spec in `docs/format.md`.
+Read `data/catalog.json` first. The normative files are `data/mushaf/<key>.json` (format `quran-mushaf 1.0`), `data/mushafs.json`, `data/texts/` and `data/layers/` (format 1.0), and `data/word-index.json` / `.csv`. `data/mushafs/<id>.json` (format `quran-mushaf 1.1`) joins a text and its layers. Views: `<key>.nested.json.gz`, `<key>.csv.gz`, `quran.sqlite.gz`. The views have no hizb, rub or thumn column. Other files: `differences`, `ayah-map`, `counting`, `font-glyphs`, `fonts/*.ttf`, `print-fonts/*.ttf`, `print/`, `manifest.json` (SHA-256 of everything), `reports/`. Schemas in `schema/`; spec in `docs/format.md`.
 
 The model: a mushaf is the array `words[]`. Every `*_starts` array holds 0-based positions into it. Unit k is `words[starts[k] : starts[k+1]]`. Positions (per file) and numbers (shared, 1-based) are never mixed.
 
@@ -140,11 +140,11 @@ Full layout, fields, mark rules, views and counts: [references/data-format.md](r
 
 ## Gotchas
 
-1. **Registry 0.1.0 lags main** (see Get it). No hizb, rub or thumn API or data in any package.
+1. **The registry packages lag main** (see Get it). Only npm 0.1.1 has the hizb, rub and thumn API and data.
 2. **`checkForUpdate` tells builds apart by date.** Two builds of one day look the same. For an exact check, compare the SHA-256 of the file with `file_sha256` in `/version`.
 3. **Ayah numbers are per edition.** `warsh.ayah(2, 255)` is not the Hafs 2:255; that ayah is Warsh 2:253-254. Store `{surah, ayah, riwayah}` and convert with `Ayah.to()` or `AyahMap`.
 4. **Joining `words` with spaces is not the printed text.** Marks are separate. The division sign goes before its word, followed by a space. Getting this wrong changes 199 ayat in Hafs. Use `render()`.
-5. **Warsh has no `waqf` marks.** Its 9,946 word-final U+08CC signs are kind `sah`. Qalun's 9,946 are U+06D6 `waqf`. `render(marks=["waqf"])` shows no stop signs in Warsh.
+5. **Warsh has no `waqf` marks.** Its 9,946 word-final U+08CC signs are kind `sah`. Qalun's 9,947 are U+06D6 `waqf`. `render(marks=["waqf"])` shows no stop signs in Warsh.
 6. **Display text only from `words[]` or `WordIndex` `forms[key]`.** `rasm_uthmani`, `rasm`, `pointed` and `plain` are matching keys. `rasm_uthmani` is Hafs's spelling where Hafs writes the word apart.
 7. **Do not normalise display text.** `normalization.applied` is `"none"`: kashida and invisible controls are kept, and the text is not NFC. NFC produces U+0622, which the Hafs and Shubah fonts lack; Safari on iOS then breaks the joining. NFC-normalise copies only, for comparison.
 8. **Search gaps.** PHP, Dart, Swift and Kotlin still use the old fold: `search("الرحمن")` returns 0 on Hafs (verified in PHP). Non-Hafs search misses many words even in JS and Python. See [references/search.md](references/search.md).

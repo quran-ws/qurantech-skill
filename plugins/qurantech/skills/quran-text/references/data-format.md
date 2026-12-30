@@ -1,6 +1,6 @@
 # quran-text data formats
 
-Checked 2026-12-31 on `main`. Normative spec: `docs/format.md`. File list: `docs/files.md`. Schemas: `schema/{mushaf,word-index,ayah-map,counting,font-glyphs}-1.0.json`.
+Checked 2026-12-31 on `main`. Normative spec: `docs/format.md`. File list: `docs/files.md`. Schemas: `schema/`, one per format, with `mushaf-1.1.json` for the printed mushafs.
 
 ## Files in `data/`
 
@@ -13,7 +13,9 @@ Checked 2026-12-31 on `main`. Normative spec: `docs/format.md`. File list: `docs
 | `mushafs.json` | | list of the printed mushafs by id, with counts, fonts, `layer_status` and SHA-256 | read this for one print |
 | `texts/<key>.json` x7 | | quran-text 1.0: the words of a riwayah and their numbers | yes |
 | `layers/<id>.json` x9 | | quran-mushaf-layers 1.0: ayat, pages, lines, signs and divisions of one print, by shared number | yes |
-| `mushafs/<id>.json` x9 | 1.7-2.5 MB | quran-mushaf 1.1: text and layers joined; a 1.0 reader that ignores unknown fields reads it | yes |
+| `mushafs/<id>.json` x9 | 1.7-2.5 MB | quran-mushaf 1.1: text and layers joined; a 1.0 reader that ignores unknown fields reads it | no: made from `texts/` and `layers/` |
+| `print/hafs-1405.json`, `print/hafs-1441.json` | | quran-print-layers 1.0: pages, lines and waqf signs read from two Hafs prints | yes |
+| `print-fonts/*.ttf` | | fonts that draw the signs of one print; now one, for Hafs 1405 | |
 | `word-index.json` | 50.6 MB | quran-word-index | yes |
 | `word-index.csv` | 18.7 MB | | yes |
 | `differences.json` / `.csv` | 211 KB / 45 KB | quran-differences | |
@@ -118,7 +120,7 @@ Getting rule 2 wrong silently changes 199 ayat in Hafs (`layers.text`).
 
 | kind | signs | notes |
 |---|---|---|
-| `waqf` | U+06D6, U+06D7, U+06D8, U+06DA, U+06DB, U+06DC | stop signs; Qalun's 9,946 general signs are all U+06D6 |
+| `waqf` | U+06D6, U+06D7, U+06D8, U+06DA, U+06DB, U+06DC; also U+06D9 in Hafs 1405 | stop signs; Qalun's 9,947 general signs are all U+06D6 |
 | `division` | U+06DE | side `before`: written before the word, then a space |
 | `sajdah` | U+06E9 | |
 | `sajdah_line` | U+06E4 | peeled off 26 words per file; none in Warsh or Qalun |
@@ -215,4 +217,4 @@ Status counts (from the SQLite `word_index`; `docs/files.md` has older numbers):
 
 ## Sources
 
-One `.docx` per riwayah (KFGQPC `Uthmanic<Name>-v-3.0.zip`, 2026) is the primary text; Duri uses `UthmanicDouri_V20.zip` (2022). The v2 CSVs are cross-checks and supply juz, line and imlai data; Bazzi has no v2 package. The primary packages have `provenance.text.origin.recorded: false`: they can be checked by hash but not re-fetched. The v2 packages are at `https://cdn.quran.ws/KFGQPC/resources/quran-dev/<slug>/<file>` (via `quran-ws/kfgqpc-resources`). None of the packages has word-level data; segmentation and alignment are derived by this project. Full digests: `data/manifest.json` and `docs/sources.md`.
+One `.docx` per riwayah (KFGQPC `Uthmanic<Name>-v-3.0.zip`, 2026) is the primary text; Duri uses `UthmanicDouri_V20.zip` (2022). The v2 CSVs supply the imlai spelling and cross-checks; Bazzi has no v2 package. The primary packages have `provenance.text.origin.recorded: false`: they can be checked by hash but not re-fetched. The v2 packages are at `https://cdn.quran.ws/KFGQPC/resources/quran-dev/<slug>/<file>` (via `quran-ws/kfgqpc-resources`). None of the packages has word-level data; segmentation and alignment are derived by this project. Full digests: `data/manifest.json` and `docs/sources.md`.

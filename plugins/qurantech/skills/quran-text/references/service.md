@@ -1,6 +1,6 @@
 # text.quran.ws download service
 
-https://text.quran.ws is live (checked 2026-12-31). It serves `main`: `/version` `file_sha256` for hafs matches main's `data/manifest.json`, so it is ahead of the 0.1.0 packages. FastAPI behind Cloudflare. Source: `service/app.py`, `service/download.py`, `service/README.md`. `deploy.yml` redeploys it on every push to main.
+https://text.quran.ws is live (checked 2026-12-31). It serves `main`: `/version` `file_sha256` for hafs matches main's `data/manifest.json`, so it is ahead of the registry packages. FastAPI behind Cloudflare. Source: `service/app.py`, `service/download.py`, `service/README.md`. `deploy.yml` redeploys it on every push to main.
 
 ## Endpoints
 
