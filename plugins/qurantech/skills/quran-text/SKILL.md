@@ -31,7 +31,8 @@ Hafs is the default. Do not offer the other six riwayat unless the user asks for
 | Swift | `.package(url: "https://github.com/quran-ws/quran-text-swift.git", from: "0.1.0")` | 0.1.0 mirror tag |
 | Dart/Flutter | `quran_text` on pub.dev (SDK ^3.0.0) | 0.1.0 |
 | Kotlin/JVM/Android | Maven Central `ws.quran:quran-text:0.1.0` (JVM 17, depends on `org.json:json:20240303`) | 0.1.0 |
-| Raw files | `data/` in the repo (git tag `v0.1.0` or `main`) | main |
+| CDN | `https://cdn.quran.ws/text/v1.0.0/mushafs/<id>.json`, with `texts/`, `layers/`, `fonts/` and `manifest.json` (every mushaf and file, with SHA-256). The folder never changes; `text/latest.json` names the current version | 1.0.0 |
+| Raw files | `data/` in the repo (git tag `v1.0.0` or `main`) | 1.0.0, main |
 | Service | `https://text.quran.ws/files/<path>`, e.g. `/files/mushaf/hafs.json`; `/download?...` for custom exports | main |
 
 Every package bundles only `hafs.json` and `UthmanicHafs-v-3.0.ttf`. Load the other riwayat from `data/mushaf/<key>.json` (or the service) and take the font from `data/fonts/`.
@@ -50,7 +51,7 @@ m = Mushaf.hafs()
 w = Mushaf.load("data/mushaf/warsh.json")   # finds its font in ../fonts/
 ```
 
-**Printed mushafs by id.** The files above are by riwayah: one text each. Nine printed mushafs also have a ready file, `data/mushafs/<id>.json`, with the pages, lines and waqf signs of that print over the text of its riwayah. Ayah ends and divisions are read from the print or taken from the package, as `layer_status` says. Use the id when the app shows one print.
+**Printed mushafs by id.** The files above are by riwayah: one text each. Nine printed mushafs also have a ready file, `data/mushafs/<id>.json`, with the pages, lines and waqf signs of that print over the text of its riwayah. Ayah ends and divisions are read from the print or taken from the package, as `layer_status` says. Use the id when the app shows one print. The same ids name the mushaf in the other Quran.ws projects; a release made before 2026-12-31 can still have an older name, such as `hafs-kfqc-1441` or `douri-kfqc-1443`.
 
 | id | ayat | pages |
 |---|---|---|
@@ -156,7 +157,7 @@ Full layout, fields, mark rules, views and counts: [references/data-format.md](r
 14. **Duri comes from the 2022 V20 package**, with older notation (U+0657/U+065E open tanwin). Its ayat are those of the 1436 print. The 1429 and 1443 prints also end an ayah after the word نذير in 67:9, so an ayah number after it in surah 67 is one higher there.
 15. **Size.** `word-index.json` is 50.6 MB. Avoid it on phones. In PHP, one mushaf uses about 20 MB and `WordIndex` a few hundred MB: run it in a CLI or worker.
 16. **JS `.d.ts` is incomplete.** It omits `searchKey`, `matchFold`, `looseKey`, `searchVariants`, the `{loose}` option and `Span.loose`.
-17. **Stale docs.** `CHANGELOG.md` says no tagged release (v0.1.0 exists). `docs/launch.md` says the repo is private. `docs/files.md` status counts and the Hafs line score in `docs/format.md` are outdated.
+17. **Stale docs.** `docs/launch.md` says the repo is private. `docs/files.md` status counts and the Hafs line score in `docs/format.md` are outdated.
 18. **Verification is internal.** The project asks for review by someone qualified in qiraat against printed mushafs before any use where textual correctness matters.
 
 Open issues and pull requests: https://github.com/quran-ws/quran-text/issues and `/pulls`. Draft PR #57 would add the other riwayat of the ten qiraat as a weaker tier.
