@@ -134,7 +134,7 @@ JS-only:
 - `fontFace(url = this.font.url)`: throws if the mushaf has no font URL; pass the URL of `data/fonts/<file>` for non-bundled riwayat.
 - `search(text, { loose = true })`.
 
-The `.d.ts` does not declare `searchKey`, `matchFold`, `looseKey`, `searchVariants`, the `{loose}` option or `Span.loose`, and it documents `fold` with the old semantics.
+The `.d.ts` declares all of these from 1.0.0. In 0.1.1 it lacks `searchKey`, `matchFold`, `looseKey`, `searchVariants`, the `{loose}` option and `Span.loose`. `fold` is a deprecated alias of `matchFold`.
 
 ## PHP
 

@@ -150,7 +150,7 @@ Full layout, fields, mark rules, views and counts: [references/data-format.md](r
 7. **Do not normalise display text.** `normalization.applied` is `"none"`: kashida and invisible controls are kept, and the text is not NFC. NFC produces U+0622, which the Hafs and Shubah fonts lack; Safari on iOS then breaks the joining. NFC-normalise copies only, for comparison.
 8. **Search gaps.** PHP, Dart, Swift and Kotlin still use the old fold: `search("الرحمن")` returns 0 on Hafs (verified in PHP). Non-Hafs search misses many words even in JS and Python. See [references/search.md](references/search.md).
 9. **Lines come from a print in five riwayat.** `line_starts` follows Hafs 1441, Shubah 1443, Warsh 1442, Qalun 1443 and Duri 1436 (`layers.derived.line.print`). In the Susi and Bazzi riwayah files the lines are reconstructed: Susi lists 24 disagreements, and Bazzi is not checked. For Susi lines as printed, use `susi-kfgqpc-1437`.
-10. **Juz starts follow the print on `main`.** Older copies, and the registry packages, take them from the v2 CSV, which differs from the print for juz 4 and 11 in Hafs, 20 and 22 in Qalun, and 11 and 26 in Duri and Susi.
+10. **Juz starts follow the print on `main`.** npm 1.0.0 has them too. Older copies, and the other registry packages, take them from the v2 CSV, which differs from the print for juz 4 and 11 in Hafs, 20 and 22 in Qalun, and 11 and 26 in Duri and Susi.
 11. **Bazzi** has no juz, hizb, rub or thumn. The service rejects `juz` and `hizb` scopes for it.
 12. **Swift returns `nil`** for juz, hizb, rubuAlHizb and thumn when the layer is absent; other languages throw.
 13. **Word numbers are stable across rebuilds, not across KFGQPC releases.** For long-lived joins, use the word-index `key` or Hafs coordinates.
