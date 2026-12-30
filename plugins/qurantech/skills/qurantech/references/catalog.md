@@ -10,7 +10,7 @@ The documentation of each block is its repository: its `README.md` and `docs/`.
 
 | Project | What it gives you | State | Skill |
 |---|---|---|---|
-| `quran-text` | Verified text of 7 riwayat, one word number shared by all, pages, lines, juz, hizb, marks, fonts, search keys, ayah map | Beta; all registries `0.1.0`, `main` ahead | `quran-text` |
+| `quran-text` | Verified text of 7 riwayat, nine printed mushafs by id, one word number shared by all, pages, lines, juz, hizb, marks, fonts, search keys, ayah map | Beta; all registries `0.1.0`, `main` ahead | `quran-text` |
 | `qiraat-ayah-map` | Mappings between the 6 counting systems; splits and merges; evidence | Stable; npm `0.1.0` is JSON files only, no JS API | `qiraat-ayah-map` |
 | `quran-svg` | Printed pages as SVG, 5 riwayat, one polygon per ayah | Stable; release `v1.1.1`; CDN | `quran-svg` |
 | `quran-svg-elements` | Hafs pages split into words, marks and letters | Beta; release `v2.0.0`; CDN | `quran-svg-elements` |

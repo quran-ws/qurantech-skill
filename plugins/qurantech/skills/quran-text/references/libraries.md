@@ -1,10 +1,10 @@
 # quran-text libraries
 
-Six libraries in `lib/`, one model (`lib/README.md`). Python uses snake_case; the others use camelCase. Read at `origin/main` `93be069`, checked 2026-12-06.
+Six libraries in `lib/`, one model (`lib/README.md`). Python uses snake_case; the others use camelCase. Checked 2026-12-31 on `main`.
 
 ## Registry state
 
-Every registry has only `0.1.0`, published 2026-09-12. That is before the hizb, rub al-hizb and thumn layers, the `sah` mark, font-glyphs, the kashida/no-NFC change and the Duri fold fix. The README and lib READMEs document main, so main-only calls such as `hizb(60)` fail on installed packages.
+Every registry has `0.1.0`, published 2026-09-12, and npm also `0.1.1` with the same code. That is before the hizb, rub al-hizb and thumn layers, the `sah` mark, font-glyphs, the kashida/no-NFC change and the Duri fold fix. The README and lib READMEs document main, so main-only calls such as `hizb(60)` fail on installed packages.
 
 | lang | install | registry contents |
 |---|---|---|
@@ -130,7 +130,7 @@ await m.checkForUpdate();        // {edition, upToDate, localSource, latestSourc
 
 JS-only:
 - `Mushaf.VERSION_URL` (`https://text.quran.ws/version` on main).
-- `checkForUpdate(url = Mushaf.VERSION_URL, timeoutMs = 5000)`: never rejects; returns null on failure. It compares only the source package hash (#60).
+- `checkForUpdate(url = Mushaf.VERSION_URL, timeoutMs = 5000)`: never rejects; returns null when it could not tell. It compares the build date of the copy (`generated`) with `dataset`; on the same date, the source package decides. Adds `localDataset`.
 - `fontFace(url = this.font.url)`: throws if the mushaf has no font URL; pass the URL of `data/fonts/<file>` for non-bundled riwayat.
 - `search(text, { loose = true })`.
 
