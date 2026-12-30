@@ -4,11 +4,11 @@ Six libraries in `lib/`, one model (`lib/README.md`). Python uses snake_case; th
 
 ## Registry state
 
-npm has `0.1.1`, with the hizb, rub al-hizb and thumn API and layers and the `sah` mark. It does not have the printed mushafs or the corrected juz starts. The other five registries have only `0.1.0`, published 2026-09-12, before the hizb, rub al-hizb and thumn layers, the `sah` mark, font-glyphs, the kashida/no-NFC change and the Duri fold fix. The README and lib READMEs document main, so main-only calls such as `hizb(60)` fail on 0.1.0 packages.
+npm has `1.0.0`, with the API and the Hafs data of the `v1.0.0` tag. It bundles Hafs only; load a printed mushaf from the CDN. The other five registries have only `0.1.0`, published 2026-09-12, before the hizb, rub al-hizb and thumn layers, the `sah` mark, font-glyphs, the kashida/no-NFC change and the Duri fold fix. The README and lib READMEs document main, so main-only calls such as `hizb(60)` fail on 0.1.0 packages.
 
 | lang | install | registry contents |
 |---|---|---|
-| JS/TS | `npm i @quran.ws/text` (ESM, Node 18+, ships `.d.ts`) | 0.1.1. Has `hizb()` and `rubuAlHizb()`, and `checkForUpdate()` answers from text.quran.ws. In 0.1.0 neither works. |
+| JS/TS | `npm i @quran.ws/text` (ESM, Node 18+, ships `.d.ts`) | 1.0.0. `hizb()`, `rubuAlHizb()` and `checkForUpdate()` do not work in 0.1.0. |
 | Python 3.9+ | `pip install quran-text`, `import quran_text` | 0.1.0 wheel and sdist. Has `search_key` and the new fold, no `hizb`. |
 | PHP 8.1+ | `composer require quran-ws/quran-text` (namespace `QuranText\`, ext-json, ext-mbstring) | Packagist v0.1.0 from mirror `quran-ws/quran-text-php`, last pushed 2026-09-12. No Hizb, RubuAlHizb or Thumn. |
 | Swift | `.package(url: "https://github.com/quran-ws/quran-text-swift.git", from: "0.1.0")` (iOS 13, macOS 10.15, watchOS 6, tvOS 13) | Mirror tag v0.1.0, last commit 2026-09-12, no hizb. |
@@ -134,7 +134,7 @@ JS-only:
 - `fontFace(url = this.font.url)`: throws if the mushaf has no font URL; pass the URL of `data/fonts/<file>` for non-bundled riwayat.
 - `search(text, { loose = true })`.
 
-The `.d.ts` does not declare `searchKey`, `matchFold`, `looseKey`, `searchVariants`, the `{loose}` option or `Span.loose`, and it documents `fold` with the old semantics.
+The `.d.ts` declares all of these from 1.0.0. In 0.1.1 it lacks `searchKey`, `matchFold`, `looseKey`, `searchVariants`, the `{loose}` option and `Span.loose`. `fold` is a deprecated alias of `matchFold`.
 
 ## PHP
 
