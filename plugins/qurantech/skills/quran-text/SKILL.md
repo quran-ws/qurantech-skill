@@ -157,7 +157,7 @@ Full layout, fields, mark rules, views and counts: [references/data-format.md](r
 14. **Duri comes from the 2022 V20 package**, with older notation (U+0657/U+065E open tanwin). Its ayat are those of the 1436 print. The 1429 and 1443 prints also end an ayah after the word نذير in 67:9, so an ayah number after it in surah 67 is one higher there.
 15. **Size.** `word-index.json` is 50.6 MB. Avoid it on phones. In PHP, one mushaf uses about 20 MB and `WordIndex` a few hundred MB: run it in a CLI or worker.
 16. **JS `.d.ts` is incomplete.** It omits `searchKey`, `matchFold`, `looseKey`, `searchVariants`, the `{loose}` option and `Span.loose`.
-17. **Stale docs.** `CHANGELOG.md` says no tagged release (v0.1.0 exists). `docs/launch.md` says the repo is private. `docs/files.md` status counts and the Hafs line score in `docs/format.md` are outdated.
+17. **Stale docs.** `docs/launch.md` says the repo is private. `docs/files.md` status counts and the Hafs line score in `docs/format.md` are outdated.
 18. **Verification is internal.** The project asks for review by someone qualified in qiraat against printed mushafs before any use where textual correctness matters.
 
 Open issues and pull requests: https://github.com/quran-ws/quran-text/issues and `/pulls`. Draft PR #57 would add the other riwayat of the ten qiraat as a weaker tier.
