@@ -31,7 +31,7 @@ Hafs is the default. Do not offer the other six riwayat unless the user asks for
 | Swift | `.package(url: "https://github.com/quran-ws/quran-text-swift.git", from: "0.1.0")` | 0.1.0 mirror tag |
 | Dart/Flutter | `quran_text` on pub.dev (SDK ^3.0.0) | 0.1.0 |
 | Kotlin/JVM/Android | Maven Central `ws.quran:quran-text:0.1.0` (JVM 17, depends on `org.json:json:20240303`) | 0.1.0 |
-| CDN | `https://cdn.quran.ws/text/v1.0.0/mushafs/<id>.json`, with `texts/`, `layers/`, `fonts/` and `manifest.json` (every mushaf and file, with SHA-256). The folder never changes; `text/latest.json` names the current version | 1.0.0 |
+| CDN | `https://cdn.quran.ws/text/v1.0.1/mushafs/<id>.json`, with `texts/`, `layers/`, `fonts/` and `manifest.json` (every mushaf and file, with SHA-256). The folder never changes; `text/latest.json` names the current version | 1.0.1 |
 | Raw files | `data/` in the repo (git tag `v1.0.0` or `main`) | 1.0.0, main |
 | Service | `https://text.quran.ws/files/<path>`, e.g. `/files/mushaf/hafs.json`; `/download?...` for custom exports | main |
 
