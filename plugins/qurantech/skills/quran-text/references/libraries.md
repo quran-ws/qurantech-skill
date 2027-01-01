@@ -4,20 +4,20 @@ Six libraries in `lib/`, one model (`lib/README.md`). Python uses snake_case; th
 
 ## Registry state
 
-npm has `1.0.0`, with the API and the Hafs data of the `v1.0.0` tag. It bundles Hafs only; load a printed mushaf from the CDN. The other five registries have only `0.1.0`, published 2026-09-12, before the hizb, rub al-hizb and thumn layers, the `sah` mark, font-glyphs, the kashida/no-NFC change and the Duri fold fix. The README and lib READMEs document main, so main-only calls such as `hizb(60)` fail on 0.1.0 packages.
+All six registries have `1.0.0`, with the API of `main` and the current Hafs data. Each package bundles Hafs only; load a printed mushaf from the CDN. Packages 0.1.x have no hizb or rub al-hizb starts, so calls such as `hizb(60)` fail on them. Checked 2027-01-02.
 
 | lang | install | registry contents |
 |---|---|---|
 | JS/TS | `npm i @quran.ws/text` (ESM, Node 18+, ships `.d.ts`) | 1.0.0. `hizb()`, `rubuAlHizb()` and `checkForUpdate()` do not work in 0.1.0. |
-| Python 3.9+ | `pip install quran-text`, `import quran_text` | 0.1.0 wheel and sdist. Has `search_key` and the new fold, no `hizb`. |
-| PHP 8.1+ | `composer require quran-ws/quran-text` (namespace `QuranText\`, ext-json, ext-mbstring) | Packagist v0.1.0 from mirror `quran-ws/quran-text-php`, last pushed 2026-09-12. No Hizb, RubuAlHizb or Thumn. |
-| Swift | `.package(url: "https://github.com/quran-ws/quran-text-swift.git", from: "0.1.0")` (iOS 13, macOS 10.15, watchOS 6, tvOS 13) | Mirror tag v0.1.0, last commit 2026-09-12, no hizb. |
-| Dart/Flutter | `quran_text` on pub.dev (SDK ^3.0.0) | 0.1.0, 2026-09-12. |
-| Kotlin/JVM/Android | Maven Central `ws.quran:quran-text:0.1.0` (JVM 17, depends on `org.json:json:20240303`) | 0.1.0. Contents unverified; likely predates the hizb work. |
+| Python 3.9+ | `pip install quran-text`, `import quran_text` | 1.0.0, wheel and sdist. |
+| PHP 8.1+ | `composer require quran-ws/quran-text` (namespace `QuranText\`, ext-json, ext-mbstring) | Packagist v1.0.0, from mirror `quran-ws/quran-text-php`. |
+| Swift | `.package(url: "https://github.com/quran-ws/quran-text-swift.git", from: "1.0.0")` (iOS 13, macOS 10.15, watchOS 6, tvOS 13) | Mirror tag v1.0.0. |
+| Dart/Flutter | `quran_text` on pub.dev (SDK ^3.0.0) | 1.0.0. |
+| Kotlin/JVM/Android | Maven Central `ws.quran:quran-text:1.0.0` (JVM 17, depends on `org.json:json:20240303`) | 1.0.0. |
 
 All six bundle `hafs.json` and `UthmanicHafs-v-3.0.ttf`. Load other riwayat from `data/mushaf/<key>.json` or `https://text.quran.ws/files/mushaf/<key>.json`, and take the font from `data/fonts/`.
 
-To use main today, copy `lib/<lang>/` and the `data/` files you need from the `main` branch. The PHP and Swift mirrors are subtree splits (`scripts/mirror-php.sh`, `scripts/mirror-swift.sh`) and are also at 0.1.0.
+To use main today, copy `lib/<lang>/` and the `data/` files you need from the `main` branch. The PHP and Swift mirrors are subtree splits (`scripts/mirror-php.sh`, `scripts/mirror-swift.sh`), tagged for each release.
 
 ## Shared API
 
@@ -98,7 +98,7 @@ from quran_text import Mushaf, AyahMap, WordIndex, search_key, match_fold, loose
 m = Mushaf.hafs()
 a = m.ayah(2, 255); a.key, a.page, a.juz, a.line       # '2:255', Page(42), Juz(3), Line(page 42, line 8)
 a.render(marks=True, ayah_marks=True, lines=False)
-m.juz(30).first_ayah.key, m.hizb(60).first_ayah.key    # '78:1', '87:1'   (main only)
+m.juz(30).first_ayah.key, m.hizb(60).first_ayah.key    # '78:1', '87:1'
 m.word(1, 4, 1).number                                 # 11
 m.font.family, m.font.path                             # 'KFGQPC HAFS Uthmanic Script', Path to bundled ttf
 w = Mushaf.load("data/mushaf/warsh.json")              # font.path resolved in ../fonts/
@@ -144,7 +144,7 @@ The `.d.ts` declares all of these from 1.0.0. In 0.1.1 it lacks `searchKey`, `ma
 use QuranText\Mushaf; use QuranText\AyahMap;
 $m = Mushaf::hafs();
 $m->ayah(2, 255)->render(marks: true, ayahMarks: true);
-$m->hizb(60)->firstAyah()->key();                   // "87:1"  (main only; not in Packagist 0.1.0)
+$m->hizb(60)->firstAyah()->key();                   // "87:1"
 $w = Mushaf::load('data/mushaf/warsh.json');
 $m->ayah(2, 255)->to($w)->key();                    // "2:253-254"
 $m->font()->family; $m->font()->path;

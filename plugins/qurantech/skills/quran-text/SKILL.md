@@ -5,7 +5,7 @@ description: Use when an app needs Quranic text as data - word arrays, ayah, sur
 
 # quran-text
 
-quran-text (`quran-ws/quran-text`) is the Quran as word arrays in seven printed riwayat, built from KFGQPC packages. All seven share one word numbering (1 to 77,434), so a word in one riwayah links to the same word in the others. The repo has the dataset (`data/`), six client libraries (`lib/`: JS, Python, PHP, Swift, Dart, Kotlin), a download service at https://text.quran.ws, a build pipeline, JSON schemas, and its own agent skill at `skills/quran-text/SKILL.md`. That skill covers the core model only; this skill covers the full project. Maturity: the README says "Data, Beta". npm holds `1.0.0`; the other registries hold `0.1.0`, far behind `main`. Data formats `quran-mushaf 1.0` (by riwayah) and `1.1` (by printed mushaf). Checked 2026-12-31 on `main`.
+quran-text (`quran-ws/quran-text`) is the Quran as word arrays in seven printed riwayat, built from KFGQPC packages. All seven share one word numbering (1 to 77,434), so a word in one riwayah links to the same word in the others. The repo has the dataset (`data/`), six client libraries (`lib/`: JS, Python, PHP, Swift, Dart, Kotlin), a download service at https://text.quran.ws, a build pipeline, JSON schemas, and its own agent skill at `skills/quran-text/SKILL.md`. That skill covers the core model only; this skill covers the full project. Maturity: the README says "Data, Beta". All six packages are at `1.0.0`, with the current Hafs data. Data formats `quran-mushaf 1.0` (by riwayah) and `1.1` (by printed mushaf). Checked 2026-12-31 on `main`.
 
 Follow the `qurantech` skill's adab rules.
 
@@ -26,18 +26,18 @@ Hafs is the default. Do not offer the other six riwayat unless the user asks for
 | route | how | version |
 |---|---|---|
 | JS/TS (ESM, Node 18+) | `npm i @quran.ws/text` | 1.0.0 |
-| Python 3.9+ | `pip install quran-text`, then `import quran_text` | 0.1.0 |
-| PHP 8.1+ | `composer require quran-ws/quran-text` (namespace `QuranText\`, needs ext-json, ext-mbstring) | 0.1.0, from mirror `quran-ws/quran-text-php` |
-| Swift | `.package(url: "https://github.com/quran-ws/quran-text-swift.git", from: "0.1.0")` | 0.1.0 mirror tag |
-| Dart/Flutter | `quran_text` on pub.dev (SDK ^3.0.0) | 0.1.0 |
-| Kotlin/JVM/Android | Maven Central `ws.quran:quran-text:0.1.0` (JVM 17, depends on `org.json:json:20240303`) | 0.1.0 |
+| Python 3.9+ | `pip install quran-text`, then `import quran_text` | 1.0.0 |
+| PHP 8.1+ | `composer require quran-ws/quran-text` (namespace `QuranText\`, needs ext-json, ext-mbstring) | 1.0.0, from mirror `quran-ws/quran-text-php` |
+| Swift | `.package(url: "https://github.com/quran-ws/quran-text-swift.git", from: "1.0.0")` | 1.0.0 mirror tag |
+| Dart/Flutter | `quran_text` on pub.dev (SDK ^3.0.0) | 1.0.0 |
+| Kotlin/JVM/Android | Maven Central `ws.quran:quran-text:1.0.0` (JVM 17, depends on `org.json:json:20240303`) | 1.0.0 |
 | CDN | `https://cdn.quran.ws/text/v1.0.1/mushafs/<id>.json`, with `texts/`, `layers/`, `fonts/` and `manifest.json` (every mushaf and file, with SHA-256). The folder never changes; `text/latest.json` names the current version | 1.0.1 |
-| Raw files | `data/` in the repo (git tag `v1.0.0` or `main`) | 1.0.0, main |
+| Raw files | `data/` in the repo (git tag `v1.0.1` or `main`) | 1.0.1, main |
 | Service | `https://text.quran.ws/files/<path>`, e.g. `/files/mushaf/hafs.json`; `/download?...` for custom exports | main |
 
 Every package bundles only `hafs.json` and `UthmanicHafs-v-3.0.ttf`. Load the other riwayat from `data/mushaf/<key>.json` (or the service) and take the font from `data/fonts/`.
 
-**npm is current; the other packages lag.** npm 1.0.0 has the API and the Hafs data of `v1.0.0`. It loads a printed mushaf from the CDN file with `Mushaf.fromJson()`. The other five registries have 0.1.0, which predates the hizb, rub al-hizb and thumn layers, the `sah` mark, font-glyphs and the Duri search-fold fix. The README and lib READMEs document main, so `m.hizb(60)` fails on an installed 0.1.0 package. To get these features now, vendor `lib/<lang>/` plus `data/` from `main`. The PHP and Swift mirrors are also at 0.1.0. Install commands and API per language: [references/libraries.md](references/libraries.md).
+**All six packages are at 1.0.0.** They have the API of `main` and the current Hafs data, and bundle the same `hafs.json`. Packages 0.1.x have no hizb or rub al-hizb starts, and two wrong line starts and two wrong juz starts in Hafs: upgrade. Load a printed mushaf from the CDN file. Install commands and API per language: [references/libraries.md](references/libraries.md).
 
 ## Features
 
@@ -150,7 +150,7 @@ Full layout, fields, mark rules, views and counts: [references/data-format.md](r
 7. **Do not normalise display text.** `normalization.applied` is `"none"`: kashida and invisible controls are kept, and the text is not NFC. NFC produces U+0622, which the Hafs and Shubah fonts lack; Safari on iOS then breaks the joining. NFC-normalise copies only, for comparison.
 8. **Search gaps.** PHP, Dart, Swift and Kotlin still use the old fold: `search("الرحمن")` returns 0 on Hafs (verified in PHP). Non-Hafs search misses many words even in JS and Python. See [references/search.md](references/search.md).
 9. **Lines come from a print in five riwayat.** `line_starts` follows Hafs 1441, Shubah 1443, Warsh 1442, Qalun 1443 and Duri 1436 (`layers.derived.line.print`). In the Susi and Bazzi riwayah files the lines are reconstructed: Susi lists 24 disagreements, and Bazzi is not checked. For Susi lines as printed, use `susi-kfgqpc-1437`.
-10. **Juz starts follow the print on `main`.** npm 1.0.0 has them too. Older copies, and the other registry packages, take them from the v2 CSV, which differs from the print for juz 4 and 11 in Hafs, 20 and 22 in Qalun, and 11 and 26 in Duri and Susi.
+10. **Juz starts follow the print on `main`.** The 1.0.0 packages have them too. The 0.1.x packages and older copies take them from the v2 CSV, which differs from the print for juz 4 and 11 in Hafs, 20 and 22 in Qalun, and 11 and 26 in Duri and Susi.
 11. **Bazzi** has no juz, hizb, rub or thumn. The service rejects `juz` and `hizb` scopes for it.
 12. **Swift returns `nil`** for juz, hizb, rubuAlHizb and thumn when the layer is absent; other languages throw.
 13. **Word numbers are stable across rebuilds, not across KFGQPC releases.** For long-lived joins, use the word-index `key` or Hafs coordinates.
