@@ -10,7 +10,7 @@ The documentation of each block is its repository: its `README.md` and `docs/`.
 
 | Project | What it gives you | State | Skill |
 |---|---|---|---|
-| `quran-text` | Verified text of 7 riwayat, nine printed mushafs by id, one word number shared by all, pages, lines, juz, hizb, marks, fonts, search keys, ayah map | Beta; data `v1.0.0` on GitHub and the CDN; npm `1.0.0`, the other registries `0.1.0` | `quran-text` |
+| `quran-text` | Verified text of 7 riwayat, nine printed mushafs by id, one word number shared by all, pages, lines, juz, hizb, marks, fonts, search keys, ayah map | Beta; data `v1.0.1` on GitHub and the CDN; packages `1.0.0` on all six registries | `quran-text` |
 | `qiraat-ayah-map` | Mappings between the 6 counting systems; splits and merges; evidence | Stable; npm `0.1.0` is JSON files only, no JS API | `qiraat-ayah-map` |
 | `quran-svg` | Printed pages as SVG, 5 riwayat, one polygon per ayah | Stable; release `v1.1.1`; CDN | `quran-svg` |
 | `quran-svg-elements` | Hafs pages split into words, marks and letters | Beta; release `v2.0.0`; CDN | `quran-svg-elements` |
@@ -41,13 +41,13 @@ Mirrors: `quran-text-php` (Packagist) and `quran-text-swift` (SwiftPM) are read-
 | npm | `@quran.ws/qvp-react-native` | 0.12.0 |
 | npm | `@quran.ws/tajwid-rules`, `@quran.ws/tajwid-annotations` | 0.1.0 (data, work) |
 | npm | `@quran.ws/tajwid`, `@quran.ws/tajwid-react`, `@quran.ws/tajwid-cli` | 0.1.0 (no built code; do not use) |
-| PyPI | `quran-text` | 0.1.0 |
-| Packagist | `quran-ws/quran-text` | 0.1.0 |
-| pub.dev | `quran_text` | 0.1.0 |
+| PyPI | `quran-text` | 1.0.0 |
+| Packagist | `quran-ws/quran-text` | 1.0.0 |
+| pub.dev | `quran_text` | 1.0.0 |
 | pub.dev | `qvp_flutter` | 0.12.0 |
-| Maven Central | `ws.quran:quran-text` | 0.1.0 |
+| Maven Central | `ws.quran:quran-text` | 1.0.0 |
 | Maven Central | `ws.quran:qvp-android` | 0.12.0 |
-| SwiftPM | `quran-ws/quran-text-swift` | 0.1.0 |
+| SwiftPM | `quran-ws/quran-text-swift` | 1.0.0 |
 | SwiftPM | `QvpKit` (from the `quran-engine` repository) | 0.12.0 |
 | crates.io | `qvp-core`, `qvp-ffi`, `qvp-format`, `qvp-convert` | 0.12.0 |
 
