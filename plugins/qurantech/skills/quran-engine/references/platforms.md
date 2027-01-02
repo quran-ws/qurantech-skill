@@ -1,48 +1,35 @@
 # quran-engine platform packages
 
-Checked 2026-12-06. Every package shares one version, stamped from the workspace
-`Cargo.toml`. Code tags are `vX.Y.Z`; page data has its own `data-vX.Y.Z` tags. No package
-bundles page data, and no wrapper takes a base URL: pass bytes or file paths. Data URLs are
-in [data.md](data.md).
+Checked 2027-01-02 against v1.1.0. Every package shares one version, stamped from the
+workspace `Cargo.toml`. Code tags are `vX.Y.Z`; page data has its own `data-vX.Y.Z` tags. No
+package bundles page data, and no wrapper takes a base URL: pass bytes or file paths. Data
+URLs are in [data.md](data.md).
 
 ## Registry state
 
 | platform | package | published | how verified |
 |---|---|---|---|
-| Web | `@quran.ws/engine` | 0.12.0 | `npm view` |
-| iOS / macOS | SwiftPM product `QvpKit` from the repo URL | 0.12.0 | root `Package.swift` binary target points at the v0.12.0 release XCFramework (checksum `8a2fbdcd…`); no separate registry |
-| Android | `ws.quran:qvp-android` | 0.12.0 | `repo1.maven.org/maven2/ws/quran/qvp-android/maven-metadata.xml` |
-| Flutter | `qvp_flutter` | 0.12.0 | pub.dev API; platforms android, ios, macos, linux, windows, web |
-| React Native | `@quran.ws/qvp-react-native` | 0.12.0 | `npm view`; tarball holds `android/`, `ios/` and a vendored QvpKit |
-| Rust | `qvp-core`, `qvp-ffi`, `qvp-format`, `qvp-convert` | 0.12.0 | crates.io API |
+| Web | `@quran.ws/engine` | 1.1.0 | `npm view` |
+| iOS / macOS | SwiftPM product `QvpKit` from the repo URL | 1.1.0 | root `Package.swift` points at the v1.1.0 release XCFramework (checksum `d63947be…`); no separate registry |
+| Android | `ws.quran:qvp-android` | 1.1.0 | `repo1.maven.org/maven2/ws/quran/qvp-android/maven-metadata.xml` |
+| Flutter | `qvp_flutter` | 1.1.0 | pub.dev API |
+| React Native | `@quran.ws/qvp-react-native` | 1.1.0 | `npm view` |
+| Rust | `qvp-core`, `qvp-ffi`, `qvp-format`, `qvp-convert` | 1.1.0 | crates.io API |
 
-Maven Central's search page (`search.maven.org`) returns no hits for the artifact. The direct
-`repo1` path works, and Gradle resolves it.
-
-Other `@quran.ws/*` npm packages (`@quran.ws/text`, `@quran.ws/tajwid-annotations`) are not
-engine packages.
-
-Engine builds on the CDN, each with a `latest.json` that names v0.12.0:
+Engine builds on the CDN, each family with a `latest.json`:
 
 ```
-https://cdn.quran.ws/engine/wasm/v0.12.0/qvp_ffi.wasm                       668,615 B
-https://cdn.quran.ws/engine/apple/v0.12.0/QvpEngine.xcframework.zip       39,771,872 B
-https://cdn.quran.ws/engine/android/v0.12.0/qvp-android-0.12.0.aar          2,900,640 B
+https://cdn.quran.ws/engine/wasm/v1.1.0/qvp_ffi.wasm                          983,575 B
+https://cdn.quran.ws/engine/apple/v1.1.0/QvpEngine.xcframework.zip         46,430,555 B
+https://cdn.quran.ws/engine/android/v1.1.0/qvp-android-1.1.0.aar            3,604,372 B
 ```
 
 ## Binding parity
 
-The C header has 191 symbols. Bound: web 190, Android 188, iOS 185, Flutter 182, React
-Native 104. `scripts/check-parity.py` fails CI on an undeclared gap.
-
-- `qvp_mask_transition` (fade of `hide` masks) is bound only on iOS, as `maskTransition(ms)`.
-- iOS omits `zoomLevels` and `zoomLevelCandidates` (generator-only) and `layoutWordRow` and
-  `viewSwipe` (the view does them).
-- Flutter omits `layoutGroups`, `omittedPaths`, `pathGroups` and `repeats`; the draw list
-  covers them.
-- React Native binds the rest declaratively or draws it natively.
-- Every wrapper replays `conformance/scenarios/*.json` (layout, hit, zoom, ink band,
-  letters, passage, dress) in its tests.
+The C header has 220 symbols. Bound: web 214, Android 212, iOS 208, Flutter 206, React
+Native 114. `scripts/check-parity.py` fails CI on an undeclared gap; the gaps are listed in
+`docs/internals/api-parity.md`. Most are calls that a native view makes itself. Every wrapper
+replays `conformance/scenarios/*.json` in its tests.
 
 ## Web: `@quran.ws/engine`
 
@@ -58,18 +45,18 @@ Node >= 18. Package exports:
 | `./lite` | no-wasm QVP1 decoder and Canvas drawer |
 | `./lite/passage` | JS port of passage layout for the lite decoder |
 | `./qvp.js` | IIFE that sets `globalThis.QVP`; works from a plain `<script>` tag |
-| `./qvp_ffi.wasm` | the engine, 642,914 B |
+| `./qvp_ffi.wasm` | the engine |
 
-ESM exports: `QvpEngine`, `QvpPage`, `QvpAtlas`, `QvpOrnaments`, `QvpPassage`,
+ESM exports: `QvpEngine`, `QvpPage`, `QvpAtlas`, `QvpOrnaments`, `QvpPassage`, `QvpTajweed`,
 `CanvasRenderer`, `Sel`, `T`, `KIND`, `LETTER_PART`, `FAMILY`, `CATEGORY`, `DECORATION`,
-`FORM`, `LAYER`, `NAMES_TABLE`, `DEFAULTS`, `NONE`, `css`, `rgba`, `parseTarget`, `wasmUrl`,
-and a default `QVP`.
+`LAYER`, `LABELS`, `NAMES_TABLE`, `DEFAULTS`, `NONE`, `css`, `rgba`, `parseTarget`,
+`wasmUrl`, and a default `QVP`. `rgba` and `parseTarget` need `QvpEngine.init` first.
 
 ### `QvpEngine`
 
 - `await QvpEngine.init(wasmBytes)` takes bytes, not a URL.
 - Loaders: `loadPage(bytes)`, `loadAtlas(bytes)`, `loadOrnaments(bytes)`,
-  `loadPassage(pages, surah, from, to = from)`, `loadBasmalah(pages, surah)`,
+  `loadTajweed(bytes)`, `loadPassage(pages, surah, from, to = from)`, `loadBasmalah(pages, surah)`,
   `loadAyahMark(pages, surah, ayah)`, `free()` (frees every child).
 - View helpers: `viewZoomAbout(view, fx, fy, factor, {min, max})`, `viewPan`, `viewClamp`,
   `viewSwipe`, `swipePages`, `zoomIsZoomed`.
@@ -87,21 +74,22 @@ Properties: `width`, `height`, `page`, `nLines`, `nAyahs`, `nWords`, `nPaths`,
 
 | area | methods |
 |---|---|
-| records | `findWord(s, a, w)`, `targetWords(t)`, `wordForm(i, form)`, `wordKey(i)`, `attachWords(json or string or Uint8Array)`, `hasForm`, `pathKind/Mark/Family/Category/EvenOdd/Word/Line/NthMark/NthInWord(p)`, `buildPaths()` (Path2D, browser only) |
-| metadata | `surahs()`, `divisions()`, `surahHeaders()`, `surahHeadersView()`, `ayahMarks()`, `ayahMarksView()`, `rosettes()`, `sajdahs()`, `ayahKeys()` (`[[s, a], …]`), `ayahWordCount(s, a)` (`{count, isComplete}`), `reciteMap(s, a, nSegments)`, `wordLabel(i)`, `ayahLabel(i)` |
-| text | `text(target, {form, wordSep, lineSep})`, `search(q, {form = 'search', mode = 'includes', normalize, looseMatch, limit})`, `citation(words)` |
+| records | `findWord(s, a, w)`, `targetWords(t)`, `wordKey(i)`, `wordText(i)`, `wordTextStandard(i)`, `wordSigns(i)`, `pathSign(p)`, `pathKind/Mark/Family/Category/EvenOdd/Word/Line/NthMark/NthInWord(p)`, `buildPaths()` (browser only) |
+| metadata | `surahs()`, `divisions()`, `surahHeaders()`, `surahHeadersView()`, `ayahMarks()`, `ayahMarksView()`, `rosettes()`, `sajdahs()`, `ayahKeys()` (`[[s, a], …]`), `ayahWordCount(s, a)` (`{count, isComplete}`), `reciteMap(s, a, nSegments)`, `wordLabel(i)`, `ayahLabel(i)`, `pageLabel(language, atlas)` |
+| text | `text(target, {standard, signs, wordSep, lineSep})`, `search(q, {mode = 'includes', normalize, looseMatch, limit})`, `citation(words)` |
 | hit test | `hitTest(x, y, opt)`, `hitTestView`, `hitTestExact`, `hitTestExactView`, `hitAreas(gapBias)`, `hitAreasView`, `lineBands()`; options `{maxDistance, gapBias, preferExact}` |
-| letters | `attachLetters(bytes)`, `hasLetters()`, `letterCount(w)`, `letters(w)`, `letter(w, i)`, `letterMembers(w, i)`, `pathLetter(p)`, `letterAtOffset(w, at)`, `findLetters(q)`, `styleLetters(q, color, {ms, layer})`, `hitTestLetter`, `hitTestLetterView` |
-| layout | `layout(spec)`, `layoutCurrent()`, `layoutDrawList(top, bottom)`, `layoutDrawRevision()`, `layoutPlacements()`, `layoutInkBand(view, vw, vh, {maxHeight, maxPixels})`, `layoutLineSpacingToFill`, `layoutWastedFraction`, `layoutPrintedHeight`, `reflowMaxZoom`, `rowWords`, `wordRow`, `wordBoundsView`, `viewAnchor`, `viewToLayout(view, vx, vy)` |
+| letters | `attachLetters(bytes)`, `hasLetters()`, `letterCount(w)`, `letters(w)`, `letter(w, i)`, `letterMembers(w, i)`, `pathLetter(p)`, `letterAtOffset(w, at)`, `findLetters(q)`, `styleLetters(q, color, {transitionMs, layer})`, `hitTestLetter`, `hitTestLetterView` |
+| tajweed | `styleTajweed(tajweed, {classIndex, color, transitionMs, layer})`, `tajweedClassAt(tajweed, w, at)` |
+| layout | `layout(spec)`, `layoutCurrent()`, `layoutDrawList(top, bottom)`, `layoutDrawRevision()`, `layoutPlacements()`, `layoutInkBand(view, vw, vh, {maxHeight, maxPixels})`, `layoutLineSpacingToFill`, `layoutWastedFraction`, `layoutPrintedHeight`, `reflowMaxZoom`, `rowWords`, `wordRow`, `wordBoundsView`, `decorationPlacement`, `viewAnchor`, `viewToLayout(view, vx, vy)` |
 | zoom | `zoomPinch`, `zoomToStep`, `zoomMode`, `zoomSpec`, `zoomCarried`, `zoomAtStep`, `zoomIsZoomed`, `sidewaysDrag`, `zoomSteps`, `zoomLevels`, `zoomLevelCandidates` |
-| styles | `style(sel, color, {ms, layer})`, `styleTarget`, `removeStyle`, `recolorStyle(h, c, ms)`, `hide(sel)`, `clearStyles`, `clearLayer`, `setDefaultColor`, `theme({ink, diacritics, dots, waqf, sifr, ayahMark, numeral, headers, marks: {name: color}, ms})`, `styleHandles()` |
+| styles | `style(sel, color, {transitionMs, layer})`, `styleTarget`, `removeStyle`, `recolorStyle(h, c, transitionMs)`, `hide(sel)`, `clearStyles`, `clearLayer`, `setDefaultColor`, `theme({...})`, `styleHandles()` |
 | clock | `tick(nowMs)` (true while animating), `colors()`, `styledPaths()`, `colorOf(p)` |
 | highlight | `highlight(target, style)`, `moveHighlight(h, target)`, `restyleHighlight`, `removeHighlight`, `clearHighlights`, `highlightHandles`, `highlightWords`, `highlightBoxesView`, `wordBands(words, {height, padX, padY})`, `wordBandsView` |
-| selection | `select(anchor, focus)`, `clearSelection`, `selection()`, `selectionText(form, includeCitation)` |
-| masks | `mask(target, mode)`, `maskFrom(i, mode)`, `maskOptions({blockColor, padX, padY, radius, reverse})`, `unmaskNext(n)`, `maskBack(n)`, `unmaskWord`, `maskWord`, `unmaskAll`, `maskAll`, `unmask`, `maskHidden`, `maskWords`, `maskBoxesView` |
-| reveal | `revealStart({lit, byAyah, grey, ink, ayahMarks, ms})`, `revealGoto(at)`, `revealPosition()` (null when none), `revealStepCount`, `revealStepOf(i)`, `revealStop` |
+| selection | `select(anchor, focus)`, `clearSelection`, `selection()`, `selectionBand(style)`, `selectionText({standard, signs, citation})` |
+| masks | `mask(target, mode)`, `removeMask()`, `maskFrom(i, mode)`, `maskOptions({blockColor, padX, padY, radius, reverse})`, `maskTransition(ms)`, `unmaskNext(n)`, `maskBack(n)`, `unmaskWord`, `maskWord`, `unmaskAll`, `maskAll`, `maskHidden`, `maskWords`, `maskBoxesView` |
+| reveal | `revealStart({lit, byAyah, grey, ink, ayahMarks, transitionMs})`, `revealGoto(at)`, `revealPosition()` (null when none), `revealStepCount`, `revealStepOf(i)`, `revealStop` |
 | crop | `cropBounds(target, {pad = 2, keepAyahMarks = true})`, `cropSvg(target, {pad, keepAyahMarks, background})` |
-| dress | `dress(set, spec)`, `undress()`, `dressClamp`, `dressView(scale, vw)`, `dressInfo()`, `dressRevision()`, `dressGeometry()` |
+| dress | `dress(set, spec)`, `undress()`, `dressInfo()`, `dressRevision()`, `dressDrawList()`, `dressLabels()` |
 | lifetime | `free()` |
 
 ### `QvpAtlas`, `QvpOrnaments`, `QvpPassage`
@@ -111,15 +99,16 @@ Properties: `width`, `height`, `page`, `nLines`, `nAyahs`, `nWords`, `nPaths`,
   `juz(n)`, `hizb(n)`, `rubuAlHizb(n)` (`{rubuAlHizb, surah, ayah, page, ayahKey}`),
   `divisionOf(kind, s, a)`, `juzOf(s, a)`, `pagesOfJuz(n)` (`[first, last]`),
   `searchSurahs(text)` (Arabic, Latin, English or number), `free()`.
-- `QvpOrnaments`: `count`, `list` (`{index, kind, lineage, style, riwayah, hasSlices, licence,
-  parts}`), `find(kind, style)`, `ofKind(kind)`, `styles()`, `free()`.
-- `QvpPassage`: `ayahs` (`{surah, ayah, text}`), `lineSpacing`, `currentLayout`,
-  `layout(spec)`, `styledDrawList(pages)`, `free()`. `dress(set, spec)` and `undress()`
-  from 0.12.0.
+- `QvpOrnaments`: `count`, `list` (`{index, kind, lineage, style, riwayah, hasPlaques,
+  licence, parts}`), `add(bytes)`, `find(kind, style)`, `ofKind(kind)`, `styles()`, `free()`.
+- `QvpPassage`: `ayahs` (`{surah, ayah, text}`), `currentLayout`, `layout(spec)`,
+  `styledDrawList(pages)`, `dress(set, spec)`, `undress()`, `free()`.
+- `QvpTajweed`: `scheme`, `name`, `shortName`, `classes`, `legend`, `classCount`,
+  `classColor(i)`, `header`, `free()`.
 
 ### `CanvasRenderer`
 
-`new CanvasRenderer(canvas)`; `draw(page, view, dpr)` paints ornaments, highlight bands, the
+`new CanvasRenderer(canvas)`; `draw(page, view, dpr)` (with no `view` it sizes the canvas and fits) paints ornaments, highlight bands, the
 cached base ink bitmap, styled ink, then mask boxes. Static
 `drawPassage(ctx, layout, pages, {x, y, dpr, ink, draws})` (`ink: 'page'` uses the page
 colours). Also `drawBoxes`, `setGroupTransform`, `pathGroup`, `inkBudget` (64 MiB), `stats`.
@@ -128,12 +117,10 @@ A browser canvas tops out at 16,384 device px.
 ### Constants and colours
 
 - `LAYER`: `BASE 0`, `THEME 10`, `HIGHLIGHT 50`, `SELECTION 60`, `TOP 100` (any integer works).
-- `FORM`: `rasm_uthmani 0`, `rasm_imlai 1`, `qpc 2`, `rasm 3`, `search 4`.
 - `LETTER_PART`: `ALL`, `BODY_AND_DOTS`, `MARKS` (strings `'all'`, `'bodyAndDots'`, `'marks'`).
-- `DEFAULTS`: `INK 0x231f20ff`, `HIGHLIGHT_INK 0x1a73e8ff`, `HIGHLIGHT_BAND 0xd6a3264d`,
-  `GAP_BIAS 0.6`, `TAP_DISTANCE 6`, `GRID_LINES 15`, `ASPECT_SLACK 1.15`,
-  `MASK_BLOCK 0xd9d4c8ff`, `REVEAL_GREY 0xc9c4b8ff`, `CROP_PAD 2`, `MIN_ZOOM 0.5`,
-  `MAX_ZOOM 12`, `MAX_INK_HEIGHT 4096`.
+- `DEFAULTS` holds the values every wrapper shares, e.g. `INK 0x231f20ff`,
+  `HIGHLIGHT_BAND 0xd6a3264d`, `GAP_BIAS 0.6`, `TAP_DISTANCE 6`, `GRID_LINES 15`,
+  `MAX_INK_HEIGHT 4096`.
 - Colours: a `0xRRGGBBAA` number or `'#rgb'`, `'#rgba'`, `'#rrggbb'`, `'#rrggbbaa'`. Alpha 0
   hides a path in `style` and leaves it alone in `theme`.
 
@@ -141,19 +128,19 @@ A browser canvas tops out at 16,384 device px.
 
 A dependency-free QVP1 decoder with no wasm. Use it for a static page with box tap targets.
 
-- `await loadPage(url, fetchOptions)`, `decodePage(buffer)` → `QvpLitePage`,
+- `await loadPage(url, fetchOptions)`, `decodePage(buffer)` → `QvpLitePage` (both need Path2D),
   `decodeGeometry(buffer)` → plain records (`width, height, number, paths, words, lines,
   ayahs, decorations`).
 - `QvpLitePage`: `width`, `height`, `number`, `words` (`{surah, ayah, word, box: [x0, y0,
   x1, y1], …}`), `fit(canvas, padding)` → `{scale, x, y}`,
   `draw(ctx, {scale, x, y, ink, highlight: [wordIdx], band})`, `drawWords(ctx, indices,
   opts)`, `drawDecorations(ctx, opts)`, `hitTest(x, y)` (first word whose box holds the
-  point, page units).
+  point, page units; there is no `hitTestExact`).
 - Limits: 2 MiB file, 20k paths, 500k ops. No styles, search, layout or exact hit test.
 
 ```js
 import { loadPage } from '@quran.ws/engine/lite'
-const page = await loadPage('https://cdn.quran.ws/qvp/v0.8.0/042.qvp')
+const page = await loadPage('https://cdn.quran.ws/qvp/v1.2.0/hafs-kfgqpc-1441/042.qvp')
 const r = canvas.getBoundingClientRect(), k = Math.max(2, devicePixelRatio || 1)
 canvas.width = Math.round(r.width * k); canvas.height = Math.round(r.height * k)
 page.draw(canvas.getContext('2d'), page.fit(canvas, 24 * k))
@@ -162,7 +149,7 @@ page.draw(canvas.getContext('2d'), page.fit(canvas, 24 * k))
 ### Lite passage: `@quran.ws/engine/lite/passage`
 
 `new QvpPassage(geometryPages, {surah, from, to})` takes pages from `decodeGeometry`, not
-`QvpLitePage`, in any order. `passage.layout({width, scale = 1, lineSpacing = 1, padding = 2,
+`QvpLitePage`, in any order (`import { decodeGeometry } from '@quran.ws/engine/lite'`). `passage.layout({width, scale = 1, lineSpacing = 1, padding = 2,
 align = 'right', maxStretch = 2})` → `{width, height, scale, rows, words, ayahs}`;
 `passage.draw(ctx, layout, {pixelRatio, ink})`. It throws on a missing ayah, an incomplete
 fragment, a duplicate page or more than 4,096 words. No basmalah, `maxRows`, ellipsis or
@@ -171,55 +158,48 @@ styles. Layout runs without a DOM; `draw` needs Path2D.
 ## iOS and macOS: QvpKit (Swift)
 
 ```swift
-.package(url: "https://github.com/quran-ws/quran-engine.git", from: "0.12.0")   // product "QvpKit"
+.package(url: "https://github.com/quran-ws/quran-engine.git", from: "1.1.0")   // product "QvpKit"
 ```
 
-iOS 15+, macOS 12+, swift-tools 5.9. SwiftPM downloads the 39 MB release XCFramework zip and
+iOS 15+, macOS 12+, swift-tools 5.9. SwiftPM downloads the 46 MB release XCFramework zip and
 checks its checksum. Do not add the React Native pod to the same app.
 
 - `QvpEngine` (static): version, formatVersion, names, `strip`, `fold`, `normalize`, `looseKey`.
 - `QvpPage(bytes:) throws`: `close()`, `isOpen`, `words`, `ayahs`, `lines`, `decorations`,
-  `buildPaths() -> [CGPath]`, every page method in Swift casing, `target(_:)`,
-  `search(_:form:mode:normalize:looseMatch:limit:)`, `maskTransition(ms)` (iOS only),
-  `reciteMap(_:_:nSegments:) -> [Int]?`, `highlight(_:_:)` and `moveHighlight(_:_:)` taking a
-  `Target` or a string.
-- `QvpWord`: `index, surah, ayah, word, line, …, text`, and computed `wordKey`, `ayahKey`.
+  `buildPaths() -> [CGPath]`, page methods in Swift casing, `target(_:)`,
+  `search(_:mode:normalize:looseMatch:limit:)`, `maskTransition(_:)`,
+  `reciteMap(_:_:nSegments:) -> [Int]?`, `highlight(_:_:)` taking a `Target` or a string.
 - `QvpHighlightStyle(mode: .band|.ink|.both, ink:, band:, height: .lineSpacing|.ink, padX:,
   padY:, radius:, seam:, transitionMs:, layer:)`.
-- `QvpAtlas(bytes:)`; `QvpOrnaments(bytes:)` or `(path:)` with
-  `DressSpec(style:ayahMark:surahHeader:pageFrame:gap:bandGap:ayahMarkScale:pageFrameScale:lineArt:colors:)`
-  (`OrnamentChoice` from a string or int, or `.absent`).
+- `QvpAtlas(bytes:)`; `QvpTajweed(bytes:)`; `QvpOrnaments(bytes:)` or `(path:)` with
+  `DressSpec(style:ayahMark:surahHeader:pageFrame:…)`.
 - Passages: `QvpPassage(pages:surah:from:to:)`, `QvpPassage(basmalahOf:pages:)`,
-  `QvpPassage(ayahMarkOf:surah:pages:)`,
-  `QvpPassageSpec(width:scale:lineSpacing:padding:align:maxRows:keepAyahMark:ellipsisWidth:maxStretch:omitAyahMarks:)`,
-  `QvpPassageLayout.draw(in:pages:draws:pageColors:)`.
-- Zoom and colour: `QvpZoom(mode:step:zoom:)`, `QvpZoomMode`, `QvpInkBand`,
-  `QvpColor.parse("#d6a326", alpha:)`, `cgColor`, `withAlpha`.
+  `QvpPassage(ayahMarkOf:surah:pages:)`, `QvpPassageSpec(...)`,
+  `try QvpPassageLayout.draw(in:pages:...)` with `pages` as `[Int: QvpPage]`.
 
 Views:
 
 - `QvpPageView` (UIKit). Properties: `page`, `padTop`, `padBottom`, `padSide`,
-  `lineSpacing`, `fillHeight`, `surahFrames`, `reflowBreaks` (`.fitted`), `paperColor`,
-  `selectionBand`, `hitOptions`, `zoomEnabled`, `zoomSpringsBack`, `maxZoom`, `zoomMode`
-  (`.stepped`), `zoomSteps`, `selectionEnabled`, `longPressDuration` (0.35), `inkBudget`.
-  Callbacks: `onWordTap(word, hit)`, `onDecorationTap`, `onEmptyTap`, `onSelectionChanged`,
-  `onSwipe(dir)`, `onZoomChanged`, `onDoubleTap`, `onLongPress`, `onLongPressAt(point, hit)`.
-  Methods: `relayout()`, `resetView()`, `zoomToStep(n)`, `scroll(by:)`, `letterAt(point)`,
-  `clearSelection()`, `lineTransform(line)`. Call `setNeedsDisplay()` after engine calls.
-- `QvpPageCanvas` (SwiftUI Canvas, iOS 17+ / macOS 14+), driven by an `@Observable
-  QvpCanvasController` with the same knobs plus `reflowFill`, `reflowMaxStretch`,
-  `cropLeft`, `cropRight`, `invalidate()`. It splits pages taller than Core Animation's
-  8,192 px layer limit.
-- `QvpPageCache(capacity: 12, data:configure:)`: `controller(for:)`, `page(for:)`,
-  `setCurrentPage(_:span:)`, `reconfigure()`. An LRU pager that keeps the current page ±1.
+  `lineSpacing`, `fillHeight`, `surahHeaderFrames`, `keepSurround`, `reflowBreaks`
+  (`.fitted`), `paperColor`, `selectionBand`, `labelLanguage`, `labelAtlas`, `hitOptions`,
+  `zoomEnabled`, `zoomSpringsBack`, `maxZoom`, `zoomMode` (`.stepped`), `zoomSteps`,
+  `selectionEnabled`, `longPressDuration` (0.35), `inkBudget`. Callbacks:
+  `onWordTap(word, hit)`, `onDecorationTap`, `onEmptyTap`, `onSelectionChanged`,
+  `onSwipe(dir)`, `onZoomChanged`, `onDoubleTap`, `onLongPress`, `onLongPressAt`. Methods:
+  `relayout()`, `resetView()`, `zoomToStep(n)`, `scroll(by:)`, `letterAt(point)`,
+  `clearSelection()`, `lineTransform(line)` (nil on a reflowed page). Call
+  `setNeedsDisplay()` after engine calls.
+- `QvpPageCanvas` (SwiftUI, iOS 17+ / macOS 14+), driven by a `QvpCanvasController` with the
+  same knobs plus `reflowFill`, `reflowMaxStretch`, `cropLeft`, `cropRight`, `invalidate()`.
+- `QvpPageCache(capacity: 12, pageRange:, data:configure:)` (iOS 17+): `controller(for:)`,
+  `page(for:)`, `setCurrentPage(_:span:)`, `retry(_:)`, `failures`.
 
-Layout units are points. macOS notes are in `docs/MACOS.md`.
+Layout units are points. macOS notes are in `docs/internals/macos.md`.
 
 ```swift
 import QvpKit
 let page = try QvpPage(bytes: Data(contentsOf: url042))
-_ = page.attachWords(try Data(contentsOf: words042))
-let view = QvpPageView(); view.fillHeight = true
+let view = QvpPageView()
 view.page = page
 view.onWordTap = { word, _ in
   page.highlight(word.ayahKey, QvpHighlightStyle(mode: .both, transitionMs: 200))
@@ -230,26 +210,26 @@ view.onWordTap = { word, _ in
 ## Android: `ws.quran:qvp-android` (Kotlin, JNI)
 
 ```kotlin
-implementation("ws.quran:qvp-android:0.12.0")
+implementation("ws.quran:qvp-android:1.1.0")
 ```
 
 Or use the release AAR and its `.sha256` as a file dependency. ABIs arm64-v8a, armeabi-v7a,
-x86_64; ready for 16 KiB pages; minSdk 24, compileSdk 35, JDK 17. R8 consumer rules are
-included.
+x86_64 (the 64-bit libraries are 16 KiB aligned); minSdk 24, compileSdk 35, JDK 17. R8
+consumer rules are included.
 
-- `QvpPage(bytes)`, `QvpAtlas(bytes)`, `QvpOrnaments(bytes)` are `AutoCloseable`. `close()`
-  is idempotent; use after close throws `IllegalStateException`.
+- `QvpPage(bytes)`, `QvpAtlas(bytes)`, `QvpOrnaments(bytes)`, `QvpTajweed(bytes)` are
+  `AutoCloseable`. `close()` is idempotent; use after close throws `IllegalStateException`.
 - `QvpPassage.load(pages, surah, from)`, `QvpPassage.basmalah`, `QvpPassage.ayahMark`,
   `QvpPassageSpec`, `QvpDressSpec`, `Selector.*`, `QvpLetterQuery.of(text =, mark =)`,
   `QvpColor.parse`. `page.highlight(target or string, QvpHighlightStyle())`.
-- `QvpPageView(context)`: `page`, `padTop…`, `surahFrames`, `reflowBreaks`, `paperColor`,
-  `selectionBand`, `onWordTap`, `onDecorationTap`, `onEmptyTap`, `onSelectionChanged`,
-  `onSwipe`, `onZoomChanged`, `zoomEnabled`, `maxZoom`, `selectionEnabled`, `zoomMode`,
-  `zoomSteps`, `zoomToStep()`, `inkBudget`, `hitOptions`, `scrollPage(by)`, `letterAt(x, y)`,
-  `clearSelection()`.
+- `QvpPageView(context)`: `page`, `padTop…`, `surahHeaderFrames`, `keepSurround`,
+  `reflowBreaks`, `paperColor`, `selectionBand`, `labelAtlas`, `onWordTap`,
+  `onDecorationTap`, `onEmptyTap`, `onSelectionChanged`, `onSwipe`, `onZoomChanged`,
+  `zoomEnabled`, `maxZoom`, `selectionEnabled`, `zoomMode`, `zoomSteps`, `zoomToStep()`,
+  `inkBudget`, `hitOptions`, `scrollPage(by)`, `letterAt(x, y)`, `clearSelection()`.
 
 ```kotlin
-val page = assets.open("pages/042.qvp").use { QvpPage(it.readBytes()) }
+val page = QvpPage(assets.open("042.qvp").use { it.readBytes() })
 val view = QvpPageView(context).apply {
   this.page = page
   onWordTap = { word, _ -> Log.d("qvp", word.wordKey) }
@@ -261,36 +241,34 @@ val view = QvpPageView(context).apply {
 
 ```yaml
 dependencies:
-  qvp_flutter: ^0.12.0
+  qvp_flutter: ^1.1.0
 ```
 
 A dart:ffi plugin with no method channels. Dart SDK >= 3.6, Flutter >= 3.22. Platforms:
-Android, iOS, macOS, Windows x64, Linux x64 and arm64, Web (wasm plus `qvp.js` assets). The
-iOS and macOS XCFramework downloads from the GitHub release at first build (SPM or
-CocoaPods). Native apps carry about 620 KB of unused web engine assets. Before 0.11.0 only
-Android and web worked from pub.dev (#211). Git or path dependencies need
+Android, iOS, macOS, Windows, Linux, Web (wasm plus `qvp.js` assets). The iOS and macOS
+XCFramework downloads from the GitHub release at first build (SPM or CocoaPods). Native apps
+carry about 1.1 MB of unused web engine assets. Git or path dependencies need
 `scripts/sync-flutter-web-engine.sh` for web.
 
-- Native: `QvpEngine.open({String? path})`. Web: `await QvpEngine.initWeb(wasmBytes: |
-  wasmAssetPath: | wasmUrl:)`.
-- `engine.loadPage(bytes)`, `loadAtlas`, `loadOrnaments`; `page.dispose()`. Method names
-  match `web/qvp.js`.
+- Native: `QvpEngine.open({String? path})`. Web: `await QvpEngine.initWeb()`, or with
+  `wasmBytes`, `wasmAssetPath` or `wasmUrl`.
+- `engine.loadPage(bytes)`, `loadAtlas`, `loadOrnaments`, `loadTajweed`; `page.dispose()`.
 - `QvpHighlightStyle({mode = 'band', height = 'lineSpacing', ink, band, padX, padY, radius,
-  seam, ms = 0, layer})`.
+  seam, transitionMs = 0, layer})`.
 - Widget `QvpPageView(page:, layout: QvpViewLayout(padTop, padBottom, padSide, lineSpacing,
-  fillHeight, gridLines, surahFrames), paper:, defaultInk:, controller: QvpViewController(),
-  onWordTap:, onDecorationTap:, onEmptyTap:, onSelectionChanged:, onSwipe: (pages),
-  onZoomChanged:, hitMaxDistance, selectionEnabled, panZoomEnabled, paperShadow,
-  selectionBand, maxZoom)`.
-- Passages: `QvpPassage.load([page], 2, 255)`, `paintPassage(canvas, layout, {42: page},
-  ink, draws:, pageColors:)`.
+  fillHeight, gridLines, surahHeaderFrames, keepSurround, maxAspectSlack), paper:,
+  defaultInk:, controller: QvpViewController(), onWordTap:, onDecorationTap:, onEmptyTap:,
+  onSelectionChanged:, onSwipe:, onZoomChanged:, hitMaxDistance, selectionEnabled,
+  panZoomEnabled, paperShadow, selectionBand, maxZoom)`. By default it has no padding,
+  shadow or paper.
+- Passages: `QvpPassage.load([page], 2, 255)`, `paintPassage(...)`.
 
 ```dart
 final engine = QvpEngine.open();
-final page = engine.loadPage(bytes)..attachWords(wordsJson);
-QvpPageView(page: page, layout: const QvpViewLayout(fillHeight: true),
+final page = engine.loadPage(bytes);
+QvpPageView(page: page,
   onWordTap: (word, hit) => page.highlight('${word.surah}:${word.ayah}',
-      const QvpHighlightStyle(mode: 'both', ms: 200)));
+      const QvpHighlightStyle(mode: 'both', transitionMs: 200)));
 ```
 
 ## React Native: `@quran.ws/qvp-react-native`
@@ -301,55 +279,54 @@ cd ios && pod install
 ```
 
 React Native >= 0.76 (interop layer; verified on 0.87 New Architecture), minSdk 24, iOS
-15.1, Xcode 16. iOS and Android are both supported.
+15.1, Xcode 16.
 
 - iOS: the pod downloads the release XCFramework and checks its SHA-256, unless
   `QVP_ENGINE_XCFRAMEWORK` points at a local copy.
 - Android: pulls `ws.quran:qvp-android` at the package version from Maven Central. Override
   with `qvpVersion`, a local `:qvp` Gradle project, or `qvpAndroidDir`.
 
-`<QvpPageView>` props: `pageUri` or `pageBase64`, `wordsUri`, `lettersUri` (URIs:
-`asset://…`, `file:///…`, `/abs`, `base64:…`), `padTop`, `padBottom`, `padSide`,
-`lineSpacing`, `fillHeight`, `surahFrames`, `reflowBreaks`, `paperColor`, `defaultInk`,
-`selectionBand`, `selectionEnabled`, `zoomEnabled`, `hitMaxDistance`, `zoomMode`, `zoomStep`,
-declarative `theme`, `styles[]` (`{id, selector | letters | target, color, ms, layer,
-hide}`), `highlights[]` (`{id, target, style}`, reconciled into highlight, move, restyle and
-remove), `mask`, `reveal` (`at` drives `revealGoto`), `dress`. Events: `onWordTap`,
-`onDecorationTap`, `onEmptyTap`, `onSelectionChanged({words, text, citation,
-textWithCitation})`, `onPageLoad`, `onRevealChanged`, `onSwipe({pages})`, `onZoomChanged`,
-`onDressChanged`, `onError`.
+`<QvpPageView>` props: `pageUri` or `pageBase64`, `lettersUri` (URIs: `asset://…`,
+`file:///…`, `/abs`, `base64:…`), `padTop`, `padBottom`, `padSide`, `lineSpacing`,
+`fillHeight`, `surahHeaderFrames`, `keepSurround`, `reflowBreaks`, `paperColor`,
+`defaultInk`, `selectionBand`, `labelLanguage`, `labelAtlas`, `selectionEnabled`,
+`zoomEnabled`, `hitMaxDistance`, `zoomMode`, `zoomStep`, declarative `theme`, `styles[]`
+(`{id, selector | letters | target | tajweed, classIndex, color, transitionMs, layer,
+hide}`), `highlights[]` (`{id, target, style}`), `mask`, `reveal` (`at` drives
+`revealGoto`), `dress`. Events: `onWordTap`, `onDecorationTap`, `onEmptyTap`,
+`onSelectionChanged({words, text, citation, textWithCitation})`, `onPageLoad`,
+`onRevealChanged`, `onSwipe({pages})`, `onZoomChanged`, `onDressChanged`, `onError`.
 
 `<QvpPassageView>` props: `pageUris`, `surah`, `from`, `to`, `basmalah`, `ayahMark`, `scale`
 or `lineHeight`, `lineSpacing`, `padding`, `align`, `maxRows`, `ellipsisWidth`,
-`keepAyahMark`, `omitAyahMarks`, `maxStretch`, `ink`, `paperColor`, `onPassageLayout`. It
-takes a `dress` prop from 0.12.0.
+`keepAyahMark`, `omitAyahMarks`, `maxStretch`, `dress`, `ink`, `paperColor`,
+`onPassageLayout`, `onError`.
 
 Imperative API: `const qvp = useQvp()` gives a `ref` and promise methods (`info`, `words`,
-`search`, `text`, `targetWords`, `hitTestView`, `hitTestExactView`, `hitTest`, `letters`,
-`hitTestLetterView`, `attachLetters`, `cropSvg`, `select`, `selectionText`, `unmaskNext`,
-`maskBack`, `revealStepCount`, `wordBoundsView`, `currentLayout`, `relayout`, `resetView`,
-`stats`, `dress`, `undress`, …). Engine-wide `Qvp.*` has `strip`, `fold`, `normalize`,
-`looseKey`, names and version. Also `QvpAtlas.load(uri)` and `QvpOrnaments.load(uri)`.
-Coordinates are points on iOS and dp on Android. `hitTestLetter` defaults `maxDistance` to
-6 here; other wrappers default to unlimited.
+`search`, `text`, `targetWords`, `hitTestView`, `letters`, `hitTestLetterView`,
+`attachLetters`, `cropSvg`, `select`, `selectionText`, `unmaskNext`, `wordBoundsView`,
+`retryLoad`, `dress`, `undress`, …). Engine-wide `Qvp.*` has `strip`, `fold`, `normalize`,
+`looseKey`, names and version. Also `QvpAtlas.load(uri)`, `QvpOrnaments.load(uri)` and
+`QvpTajweed.load(uri)`. Coordinates are points on iOS and dp on Android. `hitTestLetter`
+defaults `maxDistance` to 6 here; other wrappers default to unlimited.
 
 ```tsx
 const qvp = useQvp()
 <QvpPageView ref={qvp.ref} style={{ flex: 1 }}
-  pageUri="asset://pages/042.qvp" wordsUri="asset://pages/042.words.json" fillHeight
-  highlights={sel ? [{ id: 'sel', target: sel, style: { mode: 'both', ms: 250, layer: LAYER.SELECTION } }] : []}
+  pageUri="asset://pages/042.qvp" fillHeight
+  highlights={sel ? [{ id: 'sel', target: sel, style: { mode: 'both', transitionMs: 250, layer: LAYER.SELECTION } }] : []}
   onWordTap={({ word }) => setSel(`${word.surah}:${word.ayah}`)} />
 ```
 
 ## Rust, C and the CLI
 
-- Rust: `qvp-format` (QVP1, QVA1, QVO1, QVL1 codecs), `qvp-core` (engine), `qvp-ffi` (C ABI
-  and wasm), `qvp-convert` (CLI). All 0.12.0 on crates.io.
-- C: `crates/qvp-ffi/include/qvp.h`. `docs/API.md` has a C example.
+- Rust: `qvp-format` (QVP1, QVA1, QVO2, QVL1 codecs), `qvp-core` (engine), `qvp-ffi` (C ABI
+  and wasm), `qvp-convert` (CLI). All 1.1.0 on crates.io. Their Rust API is outside the 1.0
+  promise.
+- C: `crates/qvp-ffi/include/qvp.h`; notes in `docs/reference/c-abi.md`.
 - Windows and Linux are reached through Flutter only.
-- `qvp-convert` commands: `svg2qvp`, `qvp2svg [ornaments.qvo kinds]`, `info`,
-  `batch <svg_dir> <out_dir>`, `letters`, `zoom-levels [--check]`,
-  `ornaments <assets_dir> <out.qvo> [--redistributable] [--style]`, `ornaments-info`.
+- `qvp-convert` commands: `svg2qvp`, `qvp2svg`, `info`, `batch`, `letters`, `zoom-levels`,
+  `ornaments`, `ornaments-info`.
 
 ## Docs vs source
 
@@ -357,18 +334,8 @@ What works is in the right column.
 
 | docs say | source does |
 |---|---|
-| `docs/API.md`: lite `page.hitTestExact(x, y)` | lite has only `hitTest(x, y)`, box-based (main and npm 0.12.0) |
-| `docs/API.md`: `atlas.nisf(n)` | no such method in `qvp.js`; use `atlas.division('nisf', n)` |
-| README: whole mushaf is a 26 MB bundle | the v0.8.0 bundle is 28,386,920 B (letter layers and ornaments added) |
-| `docs/MEASURED.md`: wasm 527,468 B | 668,615 B in npm 0.12.0 and on the CDN (README "about 0.6 MB" is right) |
-| `docs/API.md` and `docs/LITE-PASSAGES.md` examples use data v0.5.0 and v0.4.0 | still served, but pin v0.8.0 |
-| RN README: `cropSvg(…, {keepMarkers: true})` | the `CropOptions` type has `keepAyahMarks` |
-| RN README: `wordForm(i, 'rasm_imlai')` | the RN `Form` type is camelCase: `'rasmImlai'` |
-| RN README: `Qvp.nameId('marks', …)` | correct for RN (plural tables); web uses singular `'mark'` |
-| `docs/API-PARITY.md`: Flutter CI does not build iOS, macOS, Windows or web (#129) | #129 is closed; the table may be stale |
-| `surahs()` record documented without it | it also returns `bannerDecoration` (an index into decorations) |
-| older notes: search needs `attachWords` | search works without the sidecar (falls back to normalised `rasm_uthmani`); the sidecar improves results |
-
-Renames from 0.2 with no alias: `hitBoxes` → `hitAreas`, `highlightBoxes` →
-`highlightBoxesView`, `maskBoxes` → `maskBoxesView`, `bandBoxes` → `wordBands`; `_ex`
-suffixes are gone. There is no `resolve()` method: use `targetWords('2:255')` or `findWord`.
+| `docs/guides/web.md`, lite section: `page.hitTestExact(x, y)` | lite has only `hitTest(x, y)`, box-based |
+| `docs/reference/symbols.md`: `atlas.nisf(n)` | no such method in `qvp.js`; use `atlas.division('nisf', n)` |
+| `docs/internals/measured.md`: wasm 527,468 B | 983,575 B in npm 1.1.0 and on the CDN |
+| `docs/guides/tajweed.md` web sample: `tajweed/v0.3.0/` | still served; the current schemes are `v0.6.0`, in a folder per mushaf |
+| React Native `Qvp.nameId('marks', …)` | correct there (plural tables); web uses singular `'mark'` |
